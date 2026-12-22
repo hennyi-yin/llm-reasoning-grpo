@@ -1,0 +1,283 @@
+{
+  "none": {
+    "base_greedy": {
+      "missing": 44,
+      "correct": 276,
+      "other": 7
+    },
+    "sft_greedy": {
+      "correct": 297,
+      "other": 30
+    },
+    "main": {
+      "correct": 294,
+      "other": 33
+    },
+    "removed": {
+      "missing": 46,
+      "correct": 273,
+      "other": 8
+    },
+    "direct": {
+      "correct": 312,
+      "other": 14,
+      "missing": 1
+    },
+    "added": {
+      "correct": 294,
+      "other": 33
+    },
+    "main-direct": {
+      "pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "won": 0,
+      "lost": 0
+    },
+    "main-removed": {
+      "pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "won": 0,
+      "lost": 0
+    },
+    "added-direct": {
+      "pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "won": 0,
+      "lost": 0
+    },
+    "sft_greedy-base_greedy": {
+      "pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "won": 0,
+      "lost": 0
+    }
+  },
+  "some": {
+    "base_greedy": {
+      "correct": 299,
+      "other": 58,
+      "alt_pair": 12,
+      "missing": 65
+    },
+    "sft_greedy": {
+      "correct": 217,
+      "other": 183,
+      "alt_pair": 33,
+      "missing": 1
+    },
+    "main": {
+      "correct": 225,
+      "other": 178,
+      "alt_pair": 30,
+      "missing": 1
+    },
+    "removed": {
+      "correct": 305,
+      "missing": 61,
+      "other": 58,
+      "alt_pair": 10
+    },
+    "direct": {
+      "correct": 344,
+      "other": 72,
+      "alt_pair": 7,
+      "missing": 11
+    },
+    "added": {
+      "correct": 211,
+      "other": 189,
+      "alt_pair": 33,
+      "missing": 1
+    },
+    "main-direct": {
+      "pp": [
+        5.3,
+        2.765,
+        7.834
+      ],
+      "won": 27,
+      "lost": 4
+    },
+    "main-removed": {
+      "pp": [
+        4.608,
+        2.074,
+        7.143
+      ],
+      "won": 27,
+      "lost": 7
+    },
+    "added-direct": {
+      "pp": [
+        5.991,
+        3.456,
+        8.525
+      ],
+      "won": 30,
+      "lost": 4
+    },
+    "sft_greedy-base_greedy": {
+      "pp": [
+        4.839,
+        2.074,
+        7.604
+      ],
+      "won": 29,
+      "lost": 8
+    }
+  },
+  "some_valid": {
+    "base_greedy": {
+      "correct": 285,
+      "other": 53,
+      "alt_pair": 11
+    },
+    "sft_greedy": {
+      "correct": 179,
+      "other": 142,
+      "alt_pair": 28
+    },
+    "main": {
+      "correct": 186,
+      "other": 137,
+      "alt_pair": 26
+    },
+    "removed": {
+      "correct": 289,
+      "other": 51,
+      "alt_pair": 9
+    },
+    "direct": {
+      "correct": 288,
+      "other": 54,
+      "alt_pair": 7
+    },
+    "added": {
+      "correct": 175,
+      "other": 145,
+      "alt_pair": 29
+    },
+    "main-direct": {
+      "pp": [
+        5.444,
+        2.579,
+        8.309
+      ],
+      "won": 23,
+      "lost": 4
+    },
+    "main-removed": {
+      "pp": [
+        4.871,
+        2.006,
+        8.023
+      ],
+      "won": 23,
+      "lost": 6
+    },
+    "added-direct": {
+      "pp": [
+        6.304,
+        3.438,
+        9.456
+      ],
+      "won": 26,
+      "lost": 4
+    },
+    "sft_greedy-base_greedy": {
+      "pp": [
+        4.871,
+        1.719,
+        8.023
+      ],
+      "won": 24,
+      "lost": 7
+    }
+  },
+  "single_extra": {
+    "base_greedy": {
+      "correct": 195,
+      "other": 43,
+      "alt_pair": 6,
+      "missing": 44
+    },
+    "sft_greedy": {
+      "other": 128,
+      "alt_pair": 13,
+      "correct": 146,
+      "missing": 1
+    },
+    "main": {
+      "other": 120,
+      "alt_pair": 10,
+      "correct": 157,
+      "missing": 1
+    },
+    "removed": {
+      "missing": 42,
+      "correct": 196,
+      "other": 44,
+      "alt_pair": 6
+    },
+    "direct": {
+      "correct": 223,
+      "other": 52,
+      "alt_pair": 3,
+      "missing": 10
+    },
+    "added": {
+      "other": 132,
+      "alt_pair": 10,
+      "correct": 145,
+      "missing": 1
+    },
+    "main-direct": {
+      "pp": [
+        2.431,
+        0.347,
+        4.861
+      ],
+      "won": 9,
+      "lost": 2
+    },
+    "main-removed": {
+      "pp": [
+        1.389,
+        -1.042,
+        3.819
+      ],
+      "won": 9,
+      "lost": 5
+    },
+    "added-direct": {
+      "pp": [
+        2.431,
+        0.347,
+        4.861
+      ],
+      "won": 9,
+      "lost": 2
+    },
+    "sft_greedy-base_greedy": {
+      "pp": [
+        2.431,
+        -0.347,
+        5.208
+      ],
+      "won": 12,
+      "lost": 5
+    }
+  }
+}

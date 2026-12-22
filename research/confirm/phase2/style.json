@@ -1,0 +1,45 @@
+{
+  "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+  "train": {
+    "n": 6973,
+    "multi": 6886,
+    "ask": 0,
+    "eq_first_line": 6640
+  },
+  "base_greedy": {
+    "n": 1000,
+    "multi": 578,
+    "ask": 0,
+    "eq_first_line": 1
+  },
+  "sft_greedy": {
+    "n": 1000,
+    "multi": 469,
+    "ask": 0,
+    "eq_first_line": 975
+  },
+  "direct": {
+    "n": 1000,
+    "multi": 548,
+    "ask": 0,
+    "eq_first_line": 0
+  },
+  "main": {
+    "n": 1000,
+    "multi": 477,
+    "ask": 0,
+    "eq_first_line": 968
+  },
+  "removed": {
+    "n": 1000,
+    "multi": 580,
+    "ask": 0,
+    "eq_first_line": 1
+  },
+  "added": {
+    "n": 1000,
+    "multi": 478,
+    "ask": 0,
+    "eq_first_line": 978
+  }
+}

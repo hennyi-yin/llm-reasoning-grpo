@@ -1,0 +1,91 @@
+{
+  "plain_main": {
+    "counts": [
+      227,
+      224,
+      58,
+      176
+    ],
+    "single": 179
+  },
+  "ask_main": {
+    "counts": [
+      348,
+      58,
+      17,
+      41
+    ],
+    "single": 331,
+    "wins": 140,
+    "multi_to_single_win": 118,
+    "multi_change": {
+      "pp": [
+        -38.249,
+        -42.857,
+        -33.41
+      ],
+      "won": 5,
+      "lost": 171
+    }
+  },
+  "generic_main": {
+    "counts": [
+      293,
+      159,
+      21,
+      103
+    ],
+    "single": 237,
+    "wins": 109,
+    "multi_to_single_win": 65,
+    "multi_change": {
+      "pp": [
+        -14.977,
+        -20.052,
+        -9.908
+      ],
+      "won": 37,
+      "lost": 102
+    }
+  },
+  "plain_direct": {
+    "counts": [
+      337,
+      196,
+      20,
+      79
+    ],
+    "single": 220,
+    "wins": 136,
+    "multi_to_single_win": 61,
+    "multi_change": {
+      "pp": [
+        -6.452,
+        -11.757,
+        -1.152
+      ],
+      "won": 60,
+      "lost": 88
+    }
+  },
+  "ask_direct": {
+    "counts": [
+      351,
+      177,
+      16,
+      68
+    ],
+    "single": 242,
+    "wins": 140,
+    "multi_to_single_win": 72,
+    "multi_change": {
+      "pp": [
+        -10.829,
+        -16.59,
+        -5.3
+      ],
+      "won": 57,
+      "lost": 104
+    }
+  }
+}

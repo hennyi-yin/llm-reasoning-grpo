@@ -1,0 +1,11 @@
+direct recovery harm stable 72 51 105 60 strict merges repaired 70 46 single same both 102
+original 56 96 24 32 39 38 47 0 48 48 17 48 39 0
+old recovery harm stable 102 11 103 72 strict merges repaired 89 10 single same both 95
+original 50 90 18 32 40 34 44 2 45 45 15 43 38 1
+archive_sft recovery harm stable 103 16 84 85 strict merges repaired 91 14 single same both 78
+original 45 89 16 29 44 39 42 3 45 44 12 42 40 1
+base recovery harm stable 61 67 102 58 strict merges repaired 53 48 single same both 104
+original 64 93 30 34 29 27 47 0 47 46 20 45 29 0
+old direct 70 [  7. 139.] -7 22
+archive_sft base 93 [ 31. 162.] -5 20
+old archive_sft 4 [-14.  21.] -5 4

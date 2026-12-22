@@ -1,0 +1,14 @@
+{
+  "round": 23,
+  "as_of_utc": "2026-12-20T23:56:53Z",
+  "actual_bill_and_credits_verified": false,
+  "sha256": {
+    "training_states": "2339c4eb522f1f4810fc072dc87a2c6851225a2fa75092663760e5659dc5032f",
+    "outputs": "8f85405638e5e08129f745a5441148d705c839d47daff31421644b59c44527b5",
+    "interrupted_files": "e607f7b8f3fb1d6da718a8668e77de944002eef4b85655c83254646d2f7fba07",
+    "followup_report": "3b488733c609614eb59702efca2789fa20c0b20c62abded2721b0da5c20302e7",
+    "protocol23_tgz": "283dacd30cb194fb0011ba8589e0d6b9833669d331251fb357bf9f93478cb990",
+    "trajectory23_tgz": "16784f038dc86990eeb43bff848e2f49aeae38c36f39af850540b01ce1580a2f",
+    "eval_protocol": "aee049ead5449ed9d47ad0a9aa550abd40664c76312b78e4d134cee14720f2be"
+  }
+}

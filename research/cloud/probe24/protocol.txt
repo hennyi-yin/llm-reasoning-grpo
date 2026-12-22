@@ -1,0 +1,1 @@
+Primary: paired both swaps correct, direct minus old, interaction (pair gap minus single gap), base vs sft pre GRPO, 240 item clusters balanced six templates, random seed 2401. Secondary: expression, swap invariant numeric wrong, answer matching opposite, format failures; greedy 1024 boxed. No training.

@@ -1,0 +1,10 @@
+overlap 225 310 1280 1104
+202 [168. 235.] [np.int64(36), np.int64(32), np.int64(0), np.int64(64), np.int64(70)]
+222 [189. 254.] [np.int64(26), np.int64(74), np.int64(0), np.int64(64), np.int64(58)]
+289 [247. 330.] [np.int64(90), np.int64(34), np.int64(7), np.int64(82), np.int64(76)]
+207 [174. 240.] [np.int64(20), np.int64(78), np.int64(5), np.int64(52), np.int64(52)]
+strict first and second [('direct', np.int64(8), np.int64(37)), ('old', np.int64(220), np.int64(27)), ('archive_sft', np.int64(209), np.int64(38)), ('base', np.int64(6), np.int64(41))]
+independent gap by role position
+248 [220. 274.] [np.int64(55), np.int64(56), np.int64(6), np.int64(67), np.int64(64)]
+41 [15. 67.] [np.int64(35), np.int64(-22), np.int64(1), np.int64(15), np.int64(12)]
+excess flip 159 29

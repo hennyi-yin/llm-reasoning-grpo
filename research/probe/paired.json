@@ -1,0 +1,71 @@
+{
+  "base": {
+    "mixed": 51,
+    "gap": [
+      0.95,
+      -8.29,
+      10.33
+    ],
+    "positive": 17,
+    "negative": 18,
+    "unchanged_accuracy": 16,
+    "touched": 55,
+    "fully_filtered": 1,
+    "multi": [
+      [
+        107,
+        48
+      ],
+      [
+        250,
+        71
+      ]
+    ]
+  },
+  "sft": {
+    "mixed": 33,
+    "gap": [
+      12.61,
+      -0.14,
+      25.95
+    ],
+    "positive": 16,
+    "negative": 9,
+    "unchanged_accuracy": 8,
+    "touched": 34,
+    "fully_filtered": 0,
+    "multi": [
+      [
+        12,
+        44
+      ],
+      [
+        235,
+        199
+      ]
+    ]
+  },
+  "extra": {
+    "mixed": 241,
+    "gap": [
+      26.45,
+      21.74,
+      31.22
+    ],
+    "positive": 156,
+    "negative": 29,
+    "unchanged_accuracy": 56,
+    "touched": 247,
+    "fully_filtered": 2,
+    "multi": [
+      [
+        98,
+        395
+      ],
+      [
+        1654,
+        1149
+      ]
+    ]
+  }
+}

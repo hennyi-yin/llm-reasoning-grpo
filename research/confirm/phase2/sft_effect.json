@@ -1,0 +1,75 @@
+{
+  "sft": {
+    "plain": {
+      "correct": 671,
+      "missing": 2,
+      "mean": 51.03,
+      "cut": 2
+    },
+    "ask": {
+      "correct": 795,
+      "missing": 3,
+      "mean": 79.25,
+      "cut": 0
+    },
+    "change": {
+      "pp": [
+        12.4,
+        9.3,
+        15.4
+      ],
+      "won": 190,
+      "lost": 66
+    }
+  },
+  "main": {
+    "plain": {
+      "correct": 697,
+      "missing": 2,
+      "mean": 51.21,
+      "cut": 1
+    },
+    "ask": {
+      "correct": 812,
+      "missing": 7,
+      "mean": 79.41,
+      "cut": 0
+    },
+    "change": {
+      "pp": [
+        11.5,
+        8.3,
+        14.6
+      ],
+      "won": 192,
+      "lost": 77
+    }
+  },
+  "plain_grpo": {
+    "pp": [
+      2.6,
+      1.0,
+      4.2
+    ],
+    "won": 48,
+    "lost": 22
+  },
+  "ask_grpo": {
+    "pp": [
+      1.7,
+      0.3,
+      3.1
+    ],
+    "won": 34,
+    "lost": 17
+  },
+  "interaction": {
+    "pp": [
+      -0.9,
+      -3.0,
+      1.2
+    ],
+    "won": 54,
+    "lost": 62
+  }
+}

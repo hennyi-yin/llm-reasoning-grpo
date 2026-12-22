@@ -1,0 +1,135 @@
+{
+  "svamp_base_greedy": {
+    "n": 1000,
+    "eq": 998,
+    "first_line": 1,
+    "median": 83.0,
+    "within10": 0
+  },
+  "svamp_sft_greedy": {
+    "n": 1000,
+    "eq": 997,
+    "first_line": 975,
+    "median": 7,
+    "within10": 582
+  },
+  "svamp_main": {
+    "n": 1000,
+    "eq": 999,
+    "first_line": 968,
+    "median": 8,
+    "within10": 553
+  },
+  "svamp_removed": {
+    "n": 1000,
+    "eq": 999,
+    "first_line": 1,
+    "median": 81,
+    "within10": 0
+  },
+  "svamp_direct": {
+    "n": 1000,
+    "eq": 999,
+    "first_line": 0,
+    "median": 90,
+    "within10": 0
+  },
+  "svamp_added": {
+    "n": 1000,
+    "eq": 999,
+    "first_line": 978,
+    "median": 8,
+    "within10": 567
+  },
+  "fresh_base_greedy": {
+    "n": 1201,
+    "eq": 1201,
+    "first_line": 3,
+    "median": 65,
+    "within10": 1
+  },
+  "fresh_sft_greedy": {
+    "n": 1201,
+    "eq": 1197,
+    "first_line": 1144,
+    "median": 11,
+    "within10": 532
+  },
+  "fresh_main": {
+    "n": 1201,
+    "eq": 1199,
+    "first_line": 1132,
+    "median": 11,
+    "within10": 541
+  },
+  "fresh_removed": {
+    "n": 1201,
+    "eq": 1201,
+    "first_line": 2,
+    "median": 65,
+    "within10": 1
+  },
+  "fresh_direct": {
+    "n": 1201,
+    "eq": 1201,
+    "first_line": 4,
+    "median": 77,
+    "within10": 1
+  },
+  "fresh_added": {
+    "n": 1201,
+    "eq": 1200,
+    "first_line": 1143,
+    "median": 11.0,
+    "within10": 545
+  },
+  "svamp_plain_main": {
+    "n": 1000,
+    "eq": 998,
+    "first_line": 971,
+    "median": 8.0,
+    "within10": 558
+  },
+  "svamp_ask_main": {
+    "n": 1000,
+    "eq": 964,
+    "first_line": 298,
+    "median": 43.0,
+    "within10": 0
+  },
+  "svamp_generic_main": {
+    "n": 1000,
+    "eq": 989,
+    "first_line": 71,
+    "median": 41,
+    "within10": 0
+  },
+  "svamp_plain_direct": {
+    "n": 1000,
+    "eq": 998,
+    "first_line": 2,
+    "median": 89.0,
+    "within10": 0
+  },
+  "svamp_ask_direct": {
+    "n": 1000,
+    "eq": 993,
+    "first_line": 8,
+    "median": 78,
+    "within10": 0
+  },
+  "fresh_plain_main": {
+    "n": 1201,
+    "eq": 1199,
+    "first_line": 1134,
+    "median": 11,
+    "within10": 529
+  },
+  "fresh_ask_main": {
+    "n": 1201,
+    "eq": 1183,
+    "first_line": 248,
+    "median": 43,
+    "within10": 0
+  }
+}

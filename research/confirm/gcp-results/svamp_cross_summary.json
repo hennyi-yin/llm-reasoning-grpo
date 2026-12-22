@@ -1,0 +1,264 @@
+{
+  "512": {
+    "stats": {
+      "main": {
+        "correct": 696,
+        "valid": 998,
+        "cut": 2,
+        "mean_tokens": 51.77
+      },
+      "removed": {
+        "correct": 752,
+        "valid": 858,
+        "cut": 6,
+        "mean_tokens": 203.21
+      },
+      "direct": {
+        "correct": 850,
+        "valid": 985,
+        "cut": 10,
+        "mean_tokens": 206.87
+      },
+      "added": {
+        "correct": 682,
+        "valid": 999,
+        "cut": 1,
+        "mean_tokens": 50.61
+      }
+    },
+    "common": 851,
+    "delta": {
+      "removed-main": {
+        "all": {
+          "pp": [
+            5.6,
+            2.198,
+            9.0
+          ],
+          "won": 186,
+          "lost": 130
+        },
+        "common": {
+          "pp": [
+            17.861,
+            14.689,
+            21.152
+          ],
+          "won": 185,
+          "lost": 33
+        }
+      },
+      "direct-added": {
+        "all": {
+          "pp": [
+            16.8,
+            13.7,
+            20.0
+          ],
+          "won": 224,
+          "lost": 56
+        },
+        "common": {
+          "pp": [
+            17.626,
+            14.219,
+            21.034
+          ],
+          "won": 191,
+          "lost": 41
+        }
+      },
+      "removed-direct": {
+        "all": {
+          "pp": [
+            -9.8,
+            -12.4,
+            -7.3
+          ],
+          "won": 41,
+          "lost": 139
+        },
+        "common": {
+          "pp": [
+            1.175,
+            -0.705,
+            3.055
+          ],
+          "won": 39,
+          "lost": 29
+        }
+      },
+      "main-added": {
+        "all": {
+          "pp": [
+            1.4,
+            -0.1,
+            2.9
+          ],
+          "won": 36,
+          "lost": 22
+        },
+        "common": {
+          "pp": [
+            0.94,
+            -0.705,
+            2.585
+          ],
+          "won": 30,
+          "lost": 22
+        }
+      },
+      "direct-main": {
+        "all": {
+          "pp": [
+            15.4,
+            12.3,
+            18.5
+          ],
+          "won": 210,
+          "lost": 56
+        },
+        "common": {
+          "pp": [
+            16.686,
+            13.396,
+            19.976
+          ],
+          "won": 181,
+          "lost": 39
+        }
+      }
+    }
+  },
+  "1024": {
+    "stats": {
+      "main": {
+        "correct": 696,
+        "valid": 998,
+        "cut": 2,
+        "mean_tokens": 52.79
+      },
+      "removed": {
+        "correct": 753,
+        "valid": 860,
+        "cut": 4,
+        "mean_tokens": 205.74
+      },
+      "direct": {
+        "correct": 854,
+        "valid": 991,
+        "cut": 4,
+        "mean_tokens": 209.3
+      },
+      "added": {
+        "correct": 682,
+        "valid": 999,
+        "cut": 1,
+        "mean_tokens": 51.12
+      }
+    },
+    "common": 855,
+    "delta": {
+      "removed-main": {
+        "all": {
+          "pp": [
+            5.7,
+            2.3,
+            9.102
+          ],
+          "won": 187,
+          "lost": 130
+        },
+        "common": {
+          "pp": [
+            17.778,
+            14.503,
+            21.053
+          ],
+          "won": 186,
+          "lost": 34
+        }
+      },
+      "direct-added": {
+        "all": {
+          "pp": [
+            17.2,
+            14.0,
+            20.3
+          ],
+          "won": 226,
+          "lost": 54
+        },
+        "common": {
+          "pp": [
+            17.661,
+            14.269,
+            21.053
+          ],
+          "won": 192,
+          "lost": 41
+        }
+      },
+      "removed-direct": {
+        "all": {
+          "pp": [
+            -10.1,
+            -12.7,
+            -7.6
+          ],
+          "won": 39,
+          "lost": 140
+        },
+        "common": {
+          "pp": [
+            1.053,
+            -0.819,
+            2.924
+          ],
+          "won": 39,
+          "lost": 30
+        }
+      },
+      "main-added": {
+        "all": {
+          "pp": [
+            1.4,
+            -0.1,
+            2.9
+          ],
+          "won": 36,
+          "lost": 22
+        },
+        "common": {
+          "pp": [
+            0.936,
+            -0.702,
+            2.573
+          ],
+          "won": 30,
+          "lost": 22
+        }
+      },
+      "direct-main": {
+        "all": {
+          "pp": [
+            15.8,
+            12.7,
+            18.8
+          ],
+          "won": 212,
+          "lost": 54
+        },
+        "common": {
+          "pp": [
+            16.725,
+            13.45,
+            20.0
+          ],
+          "won": 182,
+          "lost": 39
+        }
+      }
+    }
+  }
+}

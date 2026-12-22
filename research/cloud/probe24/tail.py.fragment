@@ -1,0 +1,11 @@
+    for i in range(0,len(data),120):
+        path=target/f'{arm}-{i:03}.json.gz'
+        args=SamplingParams(n=1,temperature=0,top_p=1.,top_k=-1,max_tokens=1024,seed=0)
+        outputs=llm.generate(prompts[i:i+120],args,use_tqdm=False)
+        rows=[]
+        for x,y in zip(data[i:i+120],outputs,strict=True):
+            z=y.outputs[0];s=z.text
+            rows.append(dict(id=x['id'],text=s,n=len(z.token_ids),stop=z.finish_reason,score=int(correctness_reward([s],[x['gold']])[0])))
+        with gzip.open(str(path)+'.tmp','wt') as out:json.dump(dict(prompts=fp,arm=arm,rows=rows),out)
+        os.replace(str(path)+'.tmp',path);print('DONE',arm,i+len(rows),time.time())
+if __name__=='__main__': main(sys.argv[1])

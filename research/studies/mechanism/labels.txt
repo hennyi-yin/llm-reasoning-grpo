@@ -1,0 +1,30 @@
+0 scope weekday_total_as_daily
+1 invented 12_children
+2 scope elapsed_as_age
+3 omission missing_initial_age
+4 arithmetic 33+22
+5 scope retained_plus_unfiltered
+6 ok
+7 scope tank_identity
+8 omission crackers
+9 wording correct_difference_mislabeled
+10 ok
+11 scope subset_as_total
+12 scope wrong_owner
+13 invented three_not_two
+14 target total_not_remaining
+15 ok
+16 scope count_as_rate
+17 scope ratios_as_hours
+18 scope wrong_baseline
+19 scope per_shirt_not_batch
+20 ok
+21 scope date_as_age
+22 scope wrong_multiplier
+23 scope wrong_repair_count
+24 omission baguettes
+25 invented five_toppings
+26 ok
+27 ok
+28 ambiguous 2000_more
+29 scope all_as_each

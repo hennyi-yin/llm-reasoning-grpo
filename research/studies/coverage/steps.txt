@@ -1,0 +1,10 @@
+parquet ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59
+[910 787 981 843]
+n 440 scores [327 311 361 326] net 16 delta and ci 3.636 [-1.364  8.636]
+n 364 scores [272 238 290 248] net 34 delta and ci 9.341 [ 3.846 14.835]
+n 515 scores [311 238 330 269] net 73 delta and ci 14.175 [ 9.126 19.223]
+long minus short 10.538 [ 3.473 17.666]
+n 440 scores [327 311 361 326] net 35 delta and ci 7.955 [ 3.409 12.5  ]
+n 364 scores [272 238 290 248] net 42 delta and ci 11.538 [ 6.319 16.758]
+n 515 scores [311 238 330 269] net 61 delta and ci 11.845 [ 7.379 16.505]
+long minus short 3.89 [-2.593 10.274]

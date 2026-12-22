@@ -1,0 +1,8 @@
+defaultdict(<class 'collections.Counter'>, {'g': Counter({'role': 10, 'omit': 3, 'duplicate': 3, 'relation': 2, 'fact': 1, 'mixed': 1}), 'd': Counter({'role': 12, 'omit': 5, 'relation': 2, 'arithmetic': 1})})
+train s missing wrong/right 14 6 complete wrong/right 64 273
+train g missing wrong/right 11 5 complete wrong/right 60 281
+train d missing wrong/right 2 3 complete wrong/right 39 313
+test b missing wrong/right 35 1 complete wrong/right 267 684
+test s missing wrong/right 73 17 complete wrong/right 324 573
+test g missing wrong/right 69 14 complete wrong/right 293 611
+test d missing wrong/right 37 0 complete wrong/right 231 719

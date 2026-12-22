@@ -1,0 +1,230 @@
+{
+  "main": {
+    "clean": {
+      "n": 327,
+      "correct": 294,
+      "rhs": 327,
+      "two": 31,
+      "early_gain": 7,
+      "early_loss": 10,
+      "any_gain": 8
+    },
+    "extra": {
+      "n": 434,
+      "correct": 225,
+      "rhs": 433,
+      "two": 230,
+      "early_gain": 51,
+      "early_loss": 40,
+      "any_gain": 59
+    },
+    "multi": {
+      "n": 239,
+      "correct": 177,
+      "rhs": 239,
+      "two": 216,
+      "early_gain": 0,
+      "early_loss": 162,
+      "any_gain": 2
+    },
+    "all": {
+      "n": 1000,
+      "correct": 696,
+      "rhs": 999,
+      "two": 477,
+      "early_gain": 58,
+      "early_loss": 212,
+      "any_gain": 69
+    }
+  },
+  "sft_greedy": {
+    "clean": {
+      "n": 327,
+      "correct": 297,
+      "rhs": 326,
+      "two": 28,
+      "early_gain": 7,
+      "early_loss": 11,
+      "any_gain": 7
+    },
+    "extra": {
+      "n": 434,
+      "correct": 217,
+      "rhs": 431,
+      "two": 229,
+      "early_gain": 57,
+      "early_loss": 36,
+      "any_gain": 66
+    },
+    "multi": {
+      "n": 239,
+      "correct": 176,
+      "rhs": 239,
+      "two": 212,
+      "early_gain": 0,
+      "early_loss": 162,
+      "any_gain": 2
+    },
+    "all": {
+      "n": 1000,
+      "correct": 690,
+      "rhs": 996,
+      "two": 469,
+      "early_gain": 64,
+      "early_loss": 209,
+      "any_gain": 75
+    }
+  },
+  "added": {
+    "clean": {
+      "n": 327,
+      "correct": 294,
+      "rhs": 326,
+      "two": 31,
+      "early_gain": 7,
+      "early_loss": 11,
+      "any_gain": 7
+    },
+    "extra": {
+      "n": 434,
+      "correct": 211,
+      "rhs": 433,
+      "two": 233,
+      "early_gain": 53,
+      "early_loss": 34,
+      "any_gain": 61
+    },
+    "multi": {
+      "n": 239,
+      "correct": 177,
+      "rhs": 239,
+      "two": 214,
+      "early_gain": 0,
+      "early_loss": 164,
+      "any_gain": 3
+    },
+    "all": {
+      "n": 1000,
+      "correct": 682,
+      "rhs": 998,
+      "two": 478,
+      "early_gain": 60,
+      "early_loss": 209,
+      "any_gain": 71
+    }
+  },
+  "direct": {
+    "clean": {
+      "n": 327,
+      "correct": 312,
+      "rhs": 319,
+      "two": 119,
+      "early_gain": 0,
+      "early_loss": 109,
+      "any_gain": 3
+    },
+    "extra": {
+      "n": 434,
+      "correct": 344,
+      "rhs": 432,
+      "two": 198,
+      "early_gain": 13,
+      "early_loss": 109,
+      "any_gain": 19
+    },
+    "multi": {
+      "n": 239,
+      "correct": 194,
+      "rhs": 236,
+      "two": 231,
+      "early_gain": 0,
+      "early_loss": 193,
+      "any_gain": 4
+    },
+    "all": {
+      "n": 1000,
+      "correct": 850,
+      "rhs": 987,
+      "two": 548,
+      "early_gain": 13,
+      "early_loss": 411,
+      "any_gain": 26
+    }
+  },
+  "base_greedy": {
+    "clean": {
+      "n": 327,
+      "correct": 276,
+      "rhs": 316,
+      "two": 131,
+      "early_gain": 11,
+      "early_loss": 94,
+      "any_gain": 41
+    },
+    "extra": {
+      "n": 434,
+      "correct": 299,
+      "rhs": 431,
+      "two": 218,
+      "early_gain": 28,
+      "early_loss": 99,
+      "any_gain": 57
+    },
+    "multi": {
+      "n": 239,
+      "correct": 172,
+      "rhs": 239,
+      "two": 229,
+      "early_gain": 6,
+      "early_loss": 170,
+      "any_gain": 33
+    },
+    "all": {
+      "n": 1000,
+      "correct": 747,
+      "rhs": 986,
+      "two": 578,
+      "early_gain": 45,
+      "early_loss": 363,
+      "any_gain": 131
+    }
+  },
+  "removed": {
+    "clean": {
+      "n": 327,
+      "correct": 273,
+      "rhs": 316,
+      "two": 137,
+      "early_gain": 16,
+      "early_loss": 102,
+      "any_gain": 45
+    },
+    "extra": {
+      "n": 434,
+      "correct": 305,
+      "rhs": 431,
+      "two": 215,
+      "early_gain": 31,
+      "early_loss": 101,
+      "any_gain": 59
+    },
+    "multi": {
+      "n": 239,
+      "correct": 174,
+      "rhs": 239,
+      "two": 228,
+      "early_gain": 5,
+      "early_loss": 170,
+      "any_gain": 30
+    },
+    "all": {
+      "n": 1000,
+      "correct": 752,
+      "rhs": 986,
+      "two": 580,
+      "early_gain": 52,
+      "early_loss": 373,
+      "any_gain": 134
+    }
+  }
+}

@@ -1,0 +1,41 @@
+original manual keys 117 additional unique no-final 8 Counter({('sft', 'True', 'length'): 5, ('grpo', 'True', 'length'): 4})
+strict, flexible, additional no-final [[910 977   0]
+ [787 787   5]
+ [981 981   0]
+ [843 843   4]]
+strict
+base-sft [9.325, 6.293, 12.358]
+direct-staged [10.462, 7.657, 13.192]
+direct-base [5.383, 3.033, 7.657]
+staged-sft [4.246, 2.578, 5.989]
+gap change [1.137, -1.744, 4.094]
+B S n direct staged net 1 0 271 218 69 149
+B S n direct staged net 0 1 148 87 134 -47
+B S n direct staged net 1 1 639 601 611 -10
+B S n direct staged net 0 0 261 75 29 46
+followup
+base-sft [14.405, 11.6, 17.21]
+direct-staged [10.462, 7.657, 13.192]
+direct-base [0.303, -1.82, 2.35]
+staged-sft [4.246, 2.578, 5.989]
+gap change [-3.942, -6.672, -1.289]
+B S n direct staged net 1 0 290 233 73 160
+B S n direct staged net 0 1 100 41 87 -46
+B S n direct staged net 1 1 687 647 658 -11
+B S n direct staged net 0 0 242 60 25 35
+base eq on first line 7
+sft eq on first line 1213
+ablation eq on first line 10
+grpo eq on first line 1194
+first8 match base sft 0
+first longer 1310
+first correct only / second correct only Counter({(1, 1): 687, (1, 0): 290, (0, 0): 242, (0, 1): 100})
+first8 match base ablation 878
+first longer 668
+first correct only / second correct only Counter({(1, 1): 880, (0, 0): 241, (0, 1): 101, (1, 0): 97})
+first8 match sft grpo 1119
+first longer 301
+first correct only / second correct only Counter({(1, 1): 745, (0, 0): 434, (0, 1): 98, (1, 0): 42})
+first8 match ablation grpo 0
+first longer 1314
+first correct only / second correct only Counter({(1, 1): 733, (1, 0): 248, (0, 0): 228, (0, 1): 110})

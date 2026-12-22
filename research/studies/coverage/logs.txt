@@ -1,0 +1,17 @@
+['rewards/correctness_reward/mean', 'rewards/format_reward/mean', 'frac_reward_zero_std', 'entropy', 'completions/mean_length', 'completions/clipped_ratio', 'grad_norm']
+grpo 0 50 [0.51875, 0.09956, 0.23, 0.48928, 109.46188, 0.00125, 0.2668]
+approx nats per completion 53.514
+grpo 50 400 [0.56205, 0.09969, 0.20786, 0.44434, 103.17473, 0.00027, 0.2947]
+approx nats per completion 45.913
+grpo 400 600 [0.60031, 0.09978, 0.245, 0.40069, 100.85734, 0.00094, 0.27594]
+approx nats per completion 40.498
+grpo 0 600 [0.5712, 0.09971, 0.22208, 0.43353, 102.9262, 0.00057, 0.28612]
+approx nats per completion 44.741
+grpo_no_sft 0 50 [0.68812, 0.08706, 0.285, 0.21746, 299.00563, 0.05125, 0.08977]
+approx nats per completion 64.532
+grpo_no_sft 50 400 [0.78875, 0.09657, 0.49643, 0.15228, 294.06946, 0.03107, 0.08029]
+approx nats per completion 44.809
+grpo_no_sft 400 600 [0.83328, 0.09708, 0.545, 0.13711, 284.65656, 0.02359, 0.06974]
+approx nats per completion 39.109
+grpo_no_sft 0 600 [0.79521, 0.09595, 0.495, 0.15265, 291.34318, 0.03026, 0.07757]
+approx nats per completion 44.553

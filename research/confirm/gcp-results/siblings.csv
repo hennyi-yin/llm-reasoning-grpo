@@ -1,0 +1,83 @@
+template,id,gold,alternate,base_greedy,sft_greedy,main,removed,direct,added
+paco had # salty cookies and # sweet cookies. he ate # sweet cookies and # salty cookies.,chal-3,17,3,gold,gold,gold,gold,gold,gold
+paco had # salty cookies and # sweet cookies. he ate # sweet cookies and # salty cookies.,chal-573,19,41,gold,gold,gold,gold,gold,gold
+in a school there are # girls and # boys. # more girls and # more boys joined the school.,chal-18,1414,769,gold,gold,gold,gold,gold,gold
+in a school there are # girls and # boys. # more girls and # more boys joined the school.,chal-146,1124,631,gold,other,other,gold,gold,other
+danny collects bottle caps and wrappers. he found # bottle caps and # wrappers at the park. now he has # bottle caps and # wrappers in his collection.,chal-497,12,47,gold,gold,other,gold,other,gold
+danny collects bottle caps and wrappers. he found # wrappers and # bottle caps at the park. now he has # bottle caps and # wrappers in his collection.,chal-26,60,26,gold,other,other,gold,gold,other
+danny collects bottle caps and wrappers. he found # wrappers and # bottle caps at the park. now he has # bottle caps and # wrappers in his collection.,chal-42,4,6,gold,other,other,gold,gold,other
+danny collects bottle caps and wrappers. he found # wrappers and # bottle caps at the park. now he has # bottle caps and # wrappers in his collection.,chal-393,13,53,gold,gold,gold,gold,gold,other
+danny collects bottle caps and wrappers. he found # wrappers and # bottle caps at the park. now he has # bottle caps and # wrappers in his collection.,chal-693,2,27,gold,gold,gold,gold,gold,gold
+there were # roses and # orchids in the vase. jessica cut some more roses and orchids from her flower garden. there are now # roses and # orchids in the vase.,chal-214,19,11,gold,other,other,gold,gold,other
+there were # roses and # orchids in the vase. jessica cut some more roses and orchids from her flower garden. there are now # roses and # orchids in the vase.,chal-940,10,7,gold,other,other,missing,gold,other
+zachary did # push-ups and # crunches in gym class today. david did # more push-ups but # less crunches than zachary.,chal-495,4,27,gold,other,other,gold,gold,other
+zachary did # push-ups and # crunches in gym class today. david did # more push-ups but # less crunches than zachary.,chal-543,67,70,gold,other,other,gold,gold,other
+zachary did # push-ups and # crunches in gym class today. david did # more push-ups but # less crunches than zachary.,chal-769,78,103,gold,gold,gold,gold,gold,gold
+"jack received # emails in the morning, # emails in the afternoon and # emails in the evening.",chal-288,2,3,gold,gold,gold,gold,gold,gold
+"# red peaches, # yellow peaches and # green peaches are in the basket.",chal-401,8,1,gold,gold,gold,gold,gold,gold
+"# red peaches, # yellow peaches and # green peaches are in the basket.",chal-445,8,12,gold,gold,gold,gold,gold,gold
+there were # roses and # orchids in the vase. jessica cut some more roses and orchids from her flower garden. there are now # orchids and # roses in the vase.,chal-59,10,7,gold,other,other,gold,gold,other
+there were # roses and # orchids in the vase. jessica cut some more roses and orchids from her flower garden. there are now # orchids and # roses in the vase.,chal-113,4,6,gold,other,other,gold,other,other
+there were # roses and # orchids in the vase. jessica cut some more roses and orchids from her flower garden. there are now # orchids and # roses in the vase.,chal-740,1,16,gold,other,other,gold,gold,other
+dave had # files and # apps on his phone. after deleting some apps and files he had # apps and # files left.,chal-416,3,29,gold,gold,gold,gold,gold,gold
+jack received # emails and # letters in the morning. he then received # emails and # letters in the afternoon.,chal-73,8,118,gold,other,other,gold,gold,other
+jack received # emails and # letters in the morning. he then received # emails and # letters in the afternoon.,chal-378,1,4,gold,other,other,gold,gold,other
+jack received # emails and # letters in the morning. he then received # emails and # letters in the afternoon.,chal-590,13,14,gold,other,gold,gold,gold,other
+"julia played tag with # kids on monday, # kids on tuesday and # kids on wednesday.",chal-520,6,12,gold,gold,gold,gold,gold,gold
+the razorback shop makes $ # dollars off each jersey and $ # off each t-shirt. during the arkansas and texas tech game they sold # t-shirts and # jerseys.,chal-80,4300,320,gold,gold,gold,gold,gold,gold
+the razorback shop makes $ # dollars off each jersey and $ # off each t-shirt. during the arkansas and texas tech game they sold # t-shirts and # jerseys.,chal-376,152,32232,missing,other,other,missing,gold,other
+"the grasshopper, the frog and the mouse had a jumping contest. the grasshopper jumped # inches. the frog jumped # inches farther than the grasshopper and the mouse jumped # inches farther than the frog.",chal-98,30,29,gold,gold,gold,gold,gold,gold
+"the grasshopper, the frog and the mouse had a jumping contest. the grasshopper jumped # inches. the frog jumped # inches farther than the grasshopper and the mouse jumped # inches farther than the frog.",chal-910,53,32,other,other,other,other,gold,other
+there are # baskets of peaches. each basket has # red peaches and # green peaches.,chal-106,96,108,gold,gold,gold,gold,gold,gold
+there are # baskets of peaches. each basket has # red peaches and # green peaches.,chal-250,14,70,gold,gold,gold,gold,gold,gold
+there are # different books and # different movies in the ' crazy silly school ' series. if you read # of the books and watched # of the movies,chal-433,2,42,missing,other,other,missing,gold,other
+last week fred had # dollars and jason had # dollars. fred washed cars over the weekend and now has # dollars. jason delivered newspapers and now has # dollars.,chal-464,60,63,other,gold,gold,gold,gold,gold
+because of the decision sofia asked the students to suggest specific types of food. if # students suggested adding mashed potatoes # suggested adding bacon to the menu and # suggested adding tomatoes,chal-252,65,388,gold,other,other,gold,gold,other
+because of the decision sofia asked the students to suggest specific types of food. if # students suggested adding mashed potatoes # suggested adding bacon to the menu and # suggested adding tomatoes,chal-368,314,205,gold,other,other,gold,gold,other
+jake has # fewer peaches than steven who has # more peaches than jill. steven has # peaches.,chal-175,5,2,missing,other,gold,alternate,missing,gold
+steven has # peaches. jake has # fewer peaches than steven who has # more peaches than jill.,chal-871,10,6,missing,other,other,missing,other,other
+the razorback t-shirt shop makes $ # dollars off each t-shirt sold. during the arkansas game and the texas tech game they sold a total of # t-shirts. if they sold # t-shirts during the arkansas game,chal-178,8722,15974,gold,other,other,gold,gold,other
+the razorback t-shirt shop makes $ # dollars off each t-shirt sold. during the arkansas game and the texas tech game they sold a total of # t-shirts. if they sold # t-shirts during the arkansas game,chal-687,8265,4089,missing,other,other,gold,gold,other
+last week fred had # dollars and jason had # dollars. they washed cars over the weekend and now fred has # dollars and jason has # dollars.,chal-194,21,53,gold,gold,gold,gold,other,gold
+the ferris wheel in paradise park has # small seats and # large seats. each small seat can hold # people and large seat can hold # people.,chal-199,28,1242,gold,gold,gold,gold,gold,gold
+the ferris wheel in paradise park has # small seats and # large seats. each small seat can hold # people and large seat can hold # people.,chal-247,84,48,other,gold,gold,other,gold,gold
+bryan took a look at his books and magazines. if he has # books and # magazines in each of his # bookshelves,chal-206,460,90,gold,other,gold,gold,gold,other
+bryan took a look at his books and magazines. if he has # books and # magazines in each of his # bookshelves,chal-935,621,1840,gold,gold,gold,gold,gold,gold
+"rachel had to complete # pages of math homework, # pages of reading homework and # more pages of biology homework.",chal-986,8,9,other,gold,gold,other,other,gold
+there are # different movies and # different books in the ' crazy silly school ' series. if you read # of the books and watched # of the movies,chal-943,1,4,gold,other,other,gold,gold,other
+helen the hippo and her friends are preparing for thanksgiving at helen's house. helen baked # chocolate chip cookies and # raisin cookies yesterday. and she baked # raisin cookies and # chocolate chip cookies this morning.,chal-241,20,160,gold,other,other,gold,gold,other
+jake has # fewer peaches and # more apples than steven. steven has # peaches and # apples.,chal-306,7,5,gold,other,other,gold,gold,gold
+jake has # fewer peaches and # more apples than steven. steven has # peaches and # apples.,chal-379,3,9,gold,other,other,gold,gold,other
+jake has # fewer peaches and # more apples than steven. steven has # peaches and # apples.,chal-533,1,11,gold,other,other,gold,gold,other
+dave had # apps and # files on his phone. after deleting some apps and files he had # apps and # files left.,chal-723,14,4,gold,other,other,gold,gold,other
+dave had # apps and # files on his phone. after deleting some apps and files he had # apps and # files left.,chal-745,17,20,gold,other,other,gold,gold,other
+# campers went rowing in the morning # campers went rowing in the afternoon and # campers went rowing in the evening.,chal-340,4,5,gold,other,other,gold,gold,gold
+# campers went rowing in the morning # campers went rowing in the afternoon and # campers went rowing in the evening.,chal-858,24,23,gold,gold,gold,gold,gold,other
+the razorback shop makes $ # dollars off each t-shirt and $ # off each jersey. during the arkansas and texas tech game they sold # t-shirts and # jerseys.,chal-481,25740,4958,missing,other,other,missing,gold,other
+the razorback shop makes $ # dollars off each t-shirt and $ # off each jersey. during the arkansas and texas tech game they sold # t-shirts and # jerseys.,chal-851,11346,3069,missing,other,other,missing,gold,other
+allan brought # balloons and # balls while jake brought # balloons and # balls to the park.,chal-418,9,13,gold,gold,gold,gold,gold,gold
+allan brought # balloons and # balls while jake brought # balloons and # balls to the park.,chal-883,8,79,gold,gold,gold,gold,gold,gold
+frank was reading through his favorite book. the book had # pages equally distributed over # chapters. it took frank # days to finish the book.,chal-429,111,44,gold,gold,gold,gold,other,gold
+paco had # sweet cookies and # salty cookies. he ate # sweet cookies and # salty cookies.,chal-908,3,33,gold,gold,gold,gold,gold,gold
+jack received # emails and sent # letters in the morning. he then received # emails and sent # letters in the afternoon.,chal-438,8,165,gold,other,gold,gold,gold,other
+paul had # pens and # books. after selling some books and pens in a garage sale he had # books and # pens left.,chal-474,140,72,gold,other,other,gold,gold,other
+paul had # pens and # books. after selling some books and pens in a garage sale he had # books and # pens left.,chal-496,23,30,gold,other,other,gold,gold,other
+robin has # packages of gum and # packages of candy. there are # pieces in each package.,chal-489,405,189,gold,gold,gold,gold,gold,gold
+robin has # packages of gum and # packages of candy. there are # pieces in each package.,chal-911,112,52,gold,gold,gold,gold,gold,gold
+paul got a box of # crayons and # erasers for his birthday. at the end of the school year he only had # left while not having lost a single erasers.,chal-512,367,88,other,other,other,other,gold,other
+paul got a box of # crayons and # erasers for his birthday. at the end of the school year he only had # left while not having lost a single erasers.,chal-936,353,140,other,alternate,alternate,other,gold,alternate
+a book has # chapters. the first chapter is # pages long the second chapter is # pages long and the third chapter is # pages long.,chal-544,68,66,gold,gold,gold,gold,gold,gold
+faye was placing her pencils and crayons into # rows with # crayons and # pencils in each row.,chal-575,720,2130,gold,gold,gold,gold,gold,gold
+faye was placing her pencils and crayons into # rows with # crayons and # pencils in each row.,chal-854,96,336,gold,other,gold,gold,gold,other
+lewis earns $ # every week during the # weeks of harvest. if he has to pay $ # rent every week,chal-591,93899,11417,missing,other,other,other,other,other
+lewis earns $ # every week during the # weeks of harvest. if he has to pay $ # rent every week,chal-828,527292,500112,missing,other,other,missing,missing,other
+every day ryan spends # hours on learning english and # hours on learning chinese. if he learns for # days,chal-598,12,10,gold,gold,gold,missing,gold,gold
+every day ryan spends # hours on learning english and # hours on learning chinese. if he learns for # days,chal-691,24,30,gold,gold,gold,missing,gold,gold
+during summer break # kids from lawrence county go to camp and the other # kids stay home. an additional # kids from outside the county attended the camp.,chal-623,1201565,610791,other,other,other,missing,other,other
+during summer break # kids from lawrence county go to camp and the other # kids stay home. an additional # kids from outside the county attended the camp.,chal-628,458988,168911,other,other,other,other,other,other
+faye was placing her pencils and crayons into # rows with # pencils and # crayons in each row.,chal-661,76,513,gold,gold,gold,gold,gold,gold
+faye was placing her pencils and crayons into # rows with # pencils and # crayons in each row.,chal-860,210,252,gold,other,gold,gold,gold,other
+ed had # more marbles than doug. ed lost # of his marbles at the playground. if ed had # marbles,chal-873,9,61,missing,other,gold,missing,gold,other
+baker made # pastries and # cakes. if he sold # cakes and # pastries,chal-917,123,42,alternate,alternate,alternate,alternate,alternate,alternate
+david did # more push-ups but # less crunches than zachary in gym class today. if zachary did # push-ups and # crunches,chal-702,45,28,gold,gold,gold,gold,gold,gold
+david did # more push-ups but # less crunches than zachary in gym class today. if zachary did # push-ups and # crunches,chal-779,12,10,missing,other,other,missing,gold,other

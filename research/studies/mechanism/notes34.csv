@@ -1,0 +1,34 @@
+id,observation
+2,Profit subtracts repairs alone
+53,Thursday labor subtotal excludes cars in comparison
+100,Ambiguous times more and invalid sum
+150,Subtracts distances before computing durations
+207,Bar weight reused for apples
+325,Per-worker raise added once
+331,Tax arithmetic and omitted deduction
+376,Uses full class instead of remainder
+377,Applies Wednesday doubling to Tuesday
+442,Subtracts heating increase
+447,Subtracts second score increase
+453,Combines rubies with pre-trade value
+497,Treats 28 rides as 28 days
+528,Applies chair relation to sofas
+583,Friend dish count treated as a total
+587,One percent becomes five
+650,Uses both initial prices before discounts
+688,Includes time budget in workload
+724,Counts only two of three in first group
+770,Uses per-scent sales without number of scents
+801,Uses teachers per class as school count
+843,Correct formula but wrong arithmetic
+876,Uses question counts instead of correct counts
+925,Calls water used the remainder
+932,Omits own balloon and uses six people
+948,First sales value replaces commission
+1067,Correct in cents vs gold dollars
+1129,Unrelated participant quantities equated
+1202,Uses all sets instead of one and omits stolen palette
+1244,Uses second exam instead of both for passing threshold
+1276,Adds length and width only
+1301,Assigns three eaten cookies to one flavor
+1315,Multiplies by minutes per orange

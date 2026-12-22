@@ -1,0 +1,18 @@
+ID SHA256 0a636759bb1ca8fd9d98cb22a0f94b8f7fbe64dbbcd439c06f3e0eb2d2c0a139
+scores [369 371 369 371 369 368 365 366 381 376 379 373 382 427 425 427 429 423
+ 431 427 434 434 429 428 432]
+pair at 50 [11.2  7.  15.2]
+pair at 400 [10.6  6.6 14.6]
+pair at 600 [10.   6.  14.2]
+gap change [-1.2 -4.8  2.2]
+sft wrong 131 n at selected 32 91 all steps delta 65.5
+sft right 369 n at selected 350 343 all steps delta -9.17
+never 86 n at selected 0 54 all steps delta 53.0
+always 322 n at selected 322 306 all steps delta -18.0
+flip 92 n at selected 60 74 all steps delta 21.33
+staged 86 always same numeric wrong 38
+direct 45 always same numeric wrong 25
+sft wrong through all 85 identical 37 direct@400 53 24
+lost/gained 80 28
+same [20, 30, 46, 62, 76, 112, 159, 165, 186, 192, 198, 232, 233, 234, 235, 259, 260, 270, 282, 298, 306, 359, 377, 381, 400, 403, 410, 441, 442, 454, 458, 462, 466, 478, 480, 486, 494]
+locked [8, 10, 20, 27, 30, 32, 34, 46, 47, 48, 52, 62, 70, 74, 76, 79, 97, 112, 118, 127, 140, 149, 159, 162, 165, 186, 192, 193, 198, 199, 207, 213, 218, 220, 232, 233, 234, 235, 239, 240, 242, 249, 259, 260, 261, 263, 266, 270, 282, 298, 303, 305, 306, 310, 312, 319, 331, 334, 338, 355, 358, 359, 365, 377, 380, 381, 383, 400, 403, 410, 439, 441, 442, 454, 458, 462, 466, 474, 478, 480, 481, 483, 486, 493, 494]

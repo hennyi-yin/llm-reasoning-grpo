@@ -1,0 +1,3 @@
+set -eu
+export TORCH_COMPILE_DISABLE=1 TORCHDYNAMO_DISABLE=1 PYTHONPATH=../pilot HF_HUB_OFFLINE=1 VLLM_NO_USAGE_STATS=1 OMP_NUM_THREADS=4
+~/.venvs/hw5-p2/bin/python -u generate.py "$1" "$2"

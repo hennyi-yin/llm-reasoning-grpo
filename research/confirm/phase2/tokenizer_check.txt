@@ -1,0 +1,4 @@
+invariance 1200 0
+bridge 64 0
+fresh 1201 0
+svamp 1000 0

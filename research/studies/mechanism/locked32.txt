@@ -1,0 +1,48 @@
+107|rate|18000/500|m+5|the selling price per metre in rupees
+126|ratio|64*10/8|m-64|the final volume in gallons at the desired salt concentration
+135|set|30+20|m-40|the combined language enrollment counting bilingual students twice
+159|mean|8*(90-20)|m/(90-80)|the total shortfall of the excluded students relative to the new mean
+321|algebra|60*10|(60-(780-m)/(22-10))|the weighted sum if the entire amount were in the first part
+472|rate|10*24|36*30*80/m|the original work in person days
+613|rate|42*13|m/6|the capacity of the tank in litres
+739|mean|10*80|(m+(20-10)*60)/20|the total score of the first group
+805|algebra|90*4|90-(390-m)/(5-4)|the cost in dollars if all the books were math books
+829|ratio|14-2|2*(m*5/4-3)|the initial number of men
+1022|mean|38*120|(m-120*15)/(39-15)|the total marks of the whole class
+1195|rate|72000-42000|m/(1200+800)|the initial population difference
+1422|ratio|5+2|280/m*5|the total number of parts in the given ratio
+1467|rate|1400/100|(1400+700)/m|the train speed in metres per second
+1582|algebra|76-8|m/4|the dividend after removing the remainder
+1725|set|80+50-20|200-m|the number of stamps that are foreign or old or both
+1770|ratio|70/7|70-3*m|the value corresponding to a single ratio part
+1898|ratio|300*100/20|m*120/100|the original number before taking a percentage
+1998|mean|78-54|m/(54-46)|the amount by which the latest score exceeds the new average
+2024|set|2*3|300/m|the least common multiple of the two divisors
+2070|ratio|9-7|4/m*7|the difference in ratio parts between their ages
+2083|set|10+8|m-4|the total sports enrollments counting dual participants twice
+2137|set|45+25-17|65-m|the number of cars with at least one of the features
+2189|mean|7*3|4*4+4*4-m|the sum of all the numbers
+2232|algebra|26-2|m/4*2|the combined kilograms after removing the extra amount Lucy picked beyond Peter
+2290|algebra|2*30|(50+m)/(2+3)|the magnitude of the point loss if all attempts were wrong
+2479|mean|7*12000|(m-6000*7)/(8000-6000)|the total salary of the technicians
+2527|mean|25*20|m-12*14-12*17|the sum of all the results
+2574|geometry|20*20|m/(4*4)|the total cake area in square inches
+2726|ratio|2+10|108/m*10|the total number of parts in the ratio
+2809|ratio|3+7+8|144/m*(8-3)|the total number of parts in the disk ratio
+2992|rate|45-10|m*150/(150-25)|the days of supplies left at the original consumption rate
+3221|algebra|500*108|(m-10350)/(500-50)|the value in rupees if all notes had the higher denomination
+3227|mean|20*5|(m-48)/2|the sum of all the numbers
+3319|rate|8*70|m+9*55|the cost of the grapes
+3446|rate|30*12|m*2/20|the worker days required per kilometre
+3514|rate|60+10|m*8/10|the completion time in days with the smaller crew
+3597|set|180-50|m-30|the total number of people who tried the appetizer
+3626|mean|20+30+60+80+50|m/5|the total number of television sets
+3706|mean|72*6|m-74*5|the total marks in all subjects
+3712|rate|12-10|8/m|the upstream speed in kilometres per hour
+3792|rate|12*5|m/4-5|the total number of pipe days required
+3818|mean|250-150|(1000-m)/150|the average commission before the big sale
+3872|ratio|3+4|420/m*3|the total number of parts in the given ratio
+3999|algebra|43-34|1233/m|the difference between the intended and actual multipliers
+4187|ratio|38-6|m/4*3|the current age of Sandy in years
+4268|set|120+90|m-150|the combined readership count counting readers of both genres twice
+4335|rate|21600/(40*30)|14400/(m*4*25)|the daily wage of a woman in rupees

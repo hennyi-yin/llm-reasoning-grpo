@@ -1,5 +1,7 @@
 # Math Reasoning Post-Training and Efficient Serving on One 12 GB GPU
 
+**Research continuation** · [Start here for rounds 19–34, evidence, adapters and next steps](HANDOFF.md)
+
 On one RTX 5070 (12 GB), SFT → GRPO reached 63.91% GSM8K accuracy versus the base
 model's 68.99%; the matched GRPO without SFT reached 74.37%. vLLM achieved 11.18×
 the strongest measured HF throughput, while W4A16 reduced weight-file size 2.70×

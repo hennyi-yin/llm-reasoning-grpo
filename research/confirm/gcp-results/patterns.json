@@ -1,0 +1,295 @@
+{
+  "fresh": {
+    "fresh": {
+      "n": 1201,
+      "valid": 922,
+      "forward": 83,
+      "reverse": 8,
+      "base": 747,
+      "sft": 653,
+      "main": 680,
+      "removed": 741,
+      "direct": 833,
+      "added": 655,
+      "diff": [
+        12.739,
+        9.825,
+        15.654
+      ]
+    }
+  },
+  "svamp": {
+    "svamp": {
+      "n": 1000,
+      "valid": 815,
+      "forward": 98,
+      "reverse": 13,
+      "base": 747,
+      "sft": 690,
+      "main": 696,
+      "removed": 752,
+      "direct": 850,
+      "added": 682,
+      "diff": [
+        15.4,
+        12.3,
+        18.5
+      ]
+    },
+    "extra0": {
+      "n": 555,
+      "valid": 456,
+      "forward": 33,
+      "reverse": 7,
+      "base": 440,
+      "sft": 466,
+      "main": 466,
+      "removed": 439,
+      "direct": 496,
+      "added": 464,
+      "diff": [
+        5.405,
+        2.162,
+        8.829
+      ]
+    },
+    "oneop0": {
+      "n": 327,
+      "valid": 270,
+      "forward": 16,
+      "reverse": 3,
+      "base": 276,
+      "sft": 297,
+      "main": 294,
+      "removed": 273,
+      "direct": 312,
+      "added": 294,
+      "diff": [
+        5.505,
+        1.835,
+        9.174
+      ]
+    },
+    "valid_oneop0": {
+      "n": 270,
+      "valid": 270,
+      "forward": 16,
+      "reverse": 3,
+      "base": 264,
+      "sft": 245,
+      "main": 243,
+      "removed": 264,
+      "direct": 262,
+      "added": 243,
+      "diff": [
+        7.037,
+        2.963,
+        11.111
+      ]
+    },
+    "Addition0": {
+      "n": 48,
+      "valid": 37,
+      "forward": 1,
+      "reverse": 1,
+      "base": 37,
+      "sft": 46,
+      "main": 45,
+      "removed": 36,
+      "direct": 43,
+      "added": 45,
+      "diff": [
+        -4.167,
+        -12.5,
+        4.167
+      ]
+    },
+    "Common-Division0": {
+      "n": 91,
+      "valid": 77,
+      "forward": 3,
+      "reverse": 1,
+      "base": 79,
+      "sft": 85,
+      "main": 83,
+      "removed": 76,
+      "direct": 89,
+      "added": 83,
+      "diff": [
+        6.593,
+        1.099,
+        13.187
+      ]
+    },
+    "Multiplication0": {
+      "n": 28,
+      "valid": 23,
+      "forward": 3,
+      "reverse": 0,
+      "base": 22,
+      "sft": 22,
+      "main": 23,
+      "removed": 22,
+      "direct": 26,
+      "added": 22,
+      "diff": [
+        10.714,
+        -3.571,
+        25.0
+      ]
+    },
+    "Subtraction0": {
+      "n": 160,
+      "valid": 133,
+      "forward": 9,
+      "reverse": 1,
+      "base": 138,
+      "sft": 144,
+      "main": 143,
+      "removed": 139,
+      "direct": 154,
+      "added": 144,
+      "diff": [
+        6.875,
+        1.25,
+        12.5
+      ]
+    },
+    "extra1": {
+      "n": 444,
+      "valid": 358,
+      "forward": 65,
+      "reverse": 6,
+      "base": 307,
+      "sft": 224,
+      "main": 230,
+      "removed": 313,
+      "direct": 354,
+      "added": 218,
+      "diff": [
+        27.928,
+        22.748,
+        33.108
+      ]
+    },
+    "oneop1": {
+      "n": 434,
+      "valid": 349,
+      "forward": 65,
+      "reverse": 6,
+      "base": 299,
+      "sft": 217,
+      "main": 225,
+      "removed": 305,
+      "direct": 344,
+      "added": 211,
+      "diff": [
+        27.419,
+        22.344,
+        32.719
+      ]
+    },
+    "valid_oneop1": {
+      "n": 349,
+      "valid": 349,
+      "forward": 65,
+      "reverse": 6,
+      "base": 285,
+      "sft": 179,
+      "main": 186,
+      "removed": 289,
+      "direct": 288,
+      "added": 175,
+      "diff": [
+        29.226,
+        23.496,
+        34.957
+      ]
+    },
+    "Addition1": {
+      "n": 91,
+      "valid": 72,
+      "forward": 12,
+      "reverse": 1,
+      "base": 57,
+      "sft": 50,
+      "main": 53,
+      "removed": 59,
+      "direct": 69,
+      "added": 48,
+      "diff": [
+        17.582,
+        6.593,
+        28.571
+      ]
+    },
+    "Common-Division1": {
+      "n": 53,
+      "valid": 36,
+      "forward": 3,
+      "reverse": 1,
+      "base": 31,
+      "sft": 31,
+      "main": 34,
+      "removed": 34,
+      "direct": 38,
+      "added": 32,
+      "diff": [
+        7.547,
+        -5.66,
+        20.755
+      ]
+    },
+    "Common-Divison1": {
+      "n": 1,
+      "valid": 1,
+      "forward": 0,
+      "reverse": 0,
+      "base": 0,
+      "sft": 0,
+      "main": 0,
+      "removed": 0,
+      "direct": 0,
+      "added": 0,
+      "diff": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Multiplication1": {
+      "n": 46,
+      "valid": 37,
+      "forward": 7,
+      "reverse": 1,
+      "base": 30,
+      "sft": 19,
+      "main": 22,
+      "removed": 31,
+      "direct": 39,
+      "added": 18,
+      "diff": [
+        36.957,
+        21.739,
+        52.174
+      ]
+    },
+    "Subtraction1": {
+      "n": 243,
+      "valid": 203,
+      "forward": 43,
+      "reverse": 3,
+      "base": 181,
+      "sft": 117,
+      "main": 116,
+      "removed": 181,
+      "direct": 198,
+      "added": 113,
+      "diff": [
+        33.745,
+        26.749,
+        40.741
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+direct 156 177
+old 114 205
+archive_sft 100 187
+base 175 166
+old 04000 {'id': '04000', 'question': 'Bert sold 8 toy phones for 18 dollars each. Tory sold 7 toy guns for 20 dollars each. How many dollars did Bert earn?', 'gold': '144'} Bert earned 8 x 18 = 144 dollars.
+Tory earned 7 x 20 = 140 dollars.
+Therefore, Bert earned 144 - 140 = 4 dollars.
+The final answer is \boxed{4}. Tory earned 7 x $20 = $140.
+Bert earned 8 x $18 = $144.
+The final answer is \boxed{144}.
+direct 17000 {'id': '17000', 'question': '20 students paid 6 dollars each for tickets. 12 adults paid 8 dollars each for tickets. How many dollars did the students pay?', 'gold': '120'} To determine how much the students paid in total, we need to follow these steps:
+
+1. Calculate the total amount of money paid by the students.
+2. Calculate the total amount of money paid by the adults.
+3. Add the two amounts together to get the total amount of money paid by both the students and the adults.
+
+First, let's calcula To determine how much the students paid in total, we need to follow these steps:
+
+1. Calculate the total amount of money paid by the adults.
+2. Subtract the amount paid by the adults from the total amount of money collected to find out how much was paid by the students.
+
+First, let's calculate the t

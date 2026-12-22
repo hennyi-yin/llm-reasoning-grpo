@@ -1,0 +1,24 @@
+240|7 18 6 18|Kate bought @ packs of red balls with # balls per pack.|Kate bought @ packs of yellow balls with # balls per pack.|red balls|yellow balls|balls|did Kate buy
+245|12 150 16 30|There are @ crates of # oranges each.|There are @ boxes of # nectarines each.|oranges|nectarines|pieces of fruit|are there
+433|5 100 8 80|Michael sold @ large paintings for # dollars each.|Michael sold @ small paintings for # dollars each.|large paintings|small paintings|dollars|did Michael earn
+489|13 8 4 23|Oak Books sold @ copies of TOP for # dollars each.|Oak Books sold @ copies of ABC for # dollars each.|TOP|ABC|dollars|did the bookstore earn
+573|8 18 7 20|Bert sold @ toy phones for # dollars each.|Tory sold @ toy guns for # dollars each.|Bert|Tory|dollars|did both sellers earn
+713|10 15 12 12|@ boys brought # sticks each.|@ girls brought # sticks each.|the boys|the girls|sticks|did the children bring
+828|2 6 2 10|Tim slept # hours per day for @ days.|Tim slept # hours per day for @ days.|the period with X hours per day|the period with Y hours per day|hours|did Tim sleep
+873|30 150 45 65|Hill Farm has @ apple trees yielding # kg of apples each.|Hill Farm has @ peach trees yielding # kg of peaches each.|apples|peaches|kilograms of fruit|did the orchard produce
+980|13 4 16 4|The north field has @ rows of # corn cobs each.|The south field has @ rows of # corn cobs each.|the north field|the south field|corn cobs|are there
+1068|4 2 2 3|Matt made @ shots worth # points each.|Matt made @ shots worth # points each.|the X-point shots|the Y-point shots|points|did Matt score
+1289|30 15 50 20|Gary bought @ grams of gold for # dollars per gram.|Anna bought @ grams of gold for # dollars per gram.|Gary|Anna|dollars|did both buyers spend
+1302|40 3 50 4|Kevin has @ counters and Reina has # times as many counters as Kevin.|Kevin has @ marbles and Reina has # times as many marbles as Kevin.|counters|marbles|items|does Reina have
+1320|8 12 5 25|Shaniqua gave @ haircuts for # dollars each.|Shaniqua did @ hair styles for # dollars each.|haircuts|hair styles|dollars|did Shaniqua earn
+1747|12 2 2 13|Mara has @ bags containing # marbles each.|Markus has @ bags containing # marbles each.|Mara|Markus|marbles|do they have
+1892|8 45 5 55|Tamika drove for @ hours at # miles per hour.|Logan drove for @ hours at # miles per hour.|Tamika|Logan|miles|did the drivers travel
+2208|6 4 2 2|Steve needs @ lengths of wood measuring # feet each for a bench.|Steve needs @ lengths of wood measuring # feet each for a bench project.|the X-foot pieces|the Y-foot pieces|feet of wood|does Steve need
+2227|2 5 3 3|Jen played a game @ times at # tickets per play.|Russel rode a carousel @ times at # tickets per ride.|Jen|Russel|tickets|did they use
+2377|20 6 12 8|@ students paid # dollars each for tickets.|@ adults paid # dollars each for tickets.|the students|the adults|dollars|did the audience pay
+2388|14 40 14 50|Hank bought @ dozen apples at # dollars per dozen.|Hank bought @ dozen pears at # dollars per dozen.|apples|pears|dollars|did Hank spend
+2397|14 3 7 5|Nathan played baseball for @ days at # hours per day.|Tobias played baseball for @ days at # hours per day.|Nathan|Tobias|hours|did the two friends play
+2446|10 12 10 15|Bob threw @ rocks and each skipped # times.|Jim threw @ rocks and each skipped # times.|Bob|Jim|skips|did they achieve
+2527|9 10 11 3|Pine Cafe has @ indoor tables with # chairs at each.|Pine Cafe has @ outdoor tables with # chairs at each.|the indoor tables|the outdoor tables|chairs|are there
+2606|35 5 4 6|@ students paid # dollars each for farm admission.|@ chaperones paid # dollars each for farm admission.|the students|the chaperones|dollars|did the school group pay
+2706|11 5 11 2|The leaf moved forward @ times by # feet each time.|The leaf moved backward @ times by # feet each time.|forward motion|backward motion|feet|did the leaf travel
