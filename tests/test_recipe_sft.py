@@ -105,3 +105,12 @@ def test_stage0_never_trains():
     assert not any(name.startswith("train") for name, *_ in r.stages("stage0"))
     names = [name for name, *_ in r.stages("all")]
     assert names.index("build") < names.index("train_A") < names.index("dev_A-1") < names.index("report")
+
+
+def test_number_use_counts_question_numbers_and_splits_the_gain():
+    from scripts.analyze_number_use import decompose, used
+    assert used("Buy 3 pens for $1,200.", "Take 3 pens.\n1200/3 = 400") == (1.0, 1.0)
+    assert used("Buy 3 pens and 5 cups.", "There are 5 cups.\n3 = 3") == (1.0, 0.5)
+    row = lambda share, ok: {"any": share, "correct": ok}
+    split = decompose([row(.5, 0), row(1, 1), row(1, 0)], [row(1, 1), row(.5, 0), row(1, 1)])
+    assert [split[k]["net_gain"] for k in ("right_uses_more", "left_uses_more", "same")] == [1, -1, 1]
