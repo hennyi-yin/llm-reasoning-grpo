@@ -175,6 +175,18 @@ def expected_steps(n: int, trainer: dict) -> int:
 
 
 def train(arm: str):
+    config, data = load_config(CFG), load_config(REPORT / "data.json")
+    if data["config"] != config or data["train_sha256"] != sha256_file(WORK / "train.json"):
+        raise ValueError("Training data or config changed since build")
+    spec = config["arms"][arm]
+    rows = load_config(WORK / "train.json")["rows"]
+    fit(arm, [(r["question"], r[spec["target"]]) for r in rows], spec["learning_rate"], config["seed"], WORK,
+        {**spec, "train_sha256": data["train_sha256"],
+         "target_tokens_per_epoch": sum(r[f"{spec['target']}_tokens"] for r in rows)})
+
+
+def fit(arm: str, pairs: list[tuple[str, str]], learning_rate: float, seed: int, work, details: dict):
+    """The original SFT recipe on (question, reply) pairs, resumable after an interruption."""
     from datasets import Dataset
     from peft import LoraConfig
     from transformers import set_seed
@@ -182,48 +194,45 @@ def train(arm: str):
     from .training import (logging_callbacks, memory_decision, package_versions,
                            prepare_trainer_kwargs, validate_lora)
 
-    config, data = load_config(CFG), load_config(REPORT / "data.json")
-    if data["config"] != config or data["train_sha256"] != sha256_file(WORK / "train.json"):
-        raise ValueError("Training data or config changed since build")
-    spec = config["arms"][arm]
-    rows = load_config(WORK / "train.json")["rows"]
     decision = memory_decision()
     template = load_config("configs/sft.yaml")
     validate_lora(template["lora"])
-    template["output_dir"] = str(WORK / "adapters" / arm)
-    template["trainer"]["learning_rate"] = spec["learning_rate"]
+    template["output_dir"] = str(work / "adapters" / arm)
+    template["trainer"]["learning_rate"] = learning_rate
     kwargs = prepare_trainer_kwargs(template, decision["revision"])
-    receipt = {"arm": arm, **spec, "questions": len(rows), "train_sha256": data["train_sha256"],
-               "target_tokens_per_epoch": sum(r[f"{spec['target']}_tokens"] for r in rows),
+    receipt = {"arm": arm, "questions": len(pairs), **details,
                "model": decision["model_id"], "revision": decision["revision"],
                "versions": package_versions(), "trainer": template["trainer"]}
-    plan = WORK / f"train_{arm}_plan.json"
+    plan = work / f"train_{arm}_plan.json"
     if plan.exists() and load_config(plan) != receipt:
         raise ValueError("Arm inputs changed since it first started")
     write_json(plan, receipt)
-    set_seed(config["seed"])
+    set_seed(seed)
     dataset = Dataset.from_list([
-        {"prompt": build_messages(r["question"]),
-         "completion": [{"role": "assistant", "content": r[spec["target"]]}]} for r in rows])
-    callback = logging_callbacks(str(WORK / "logs" / arm))
+        {"prompt": build_messages(question),
+         "completion": [{"role": "assistant", "content": reply}]} for question, reply in pairs])
+    callback = logging_callbacks(str(work / "logs" / arm))
     trainer = SFTTrainer(model=decision["model_id"], args=SFTConfig(**kwargs), train_dataset=dataset,
                          peft_config=LoraConfig(**template["lora"]), callbacks=[callback])
     labels = next(iter(trainer.get_train_dataloader()))["labels"]
     if not (labels == -100).any() or not (labels != -100).any():
         raise RuntimeError("Prompt/completion masking is missing")
-    resume = next((p for p in reversed(checkpoints(arm)) if all((p / f).is_file() for f in (
-        "trainer_state.json", "optimizer.pt", "scheduler.pt", "rng_state.pth",
-        "adapter_model.safetensors"))), None)
+    resume = last_complete(checkpoints(arm, work))
     trainer.train(resume_from_checkpoint=str(resume) if resume else None)
-    steps = expected_steps(len(rows), template["trainer"])
-    if trainer.state.global_step != steps or len(checkpoints(arm)) != 2:
+    steps = expected_steps(len(pairs), template["trainer"])
+    if trainer.state.global_step != steps or len(checkpoints(arm, work)) != 2:
         raise RuntimeError("Unexpected optimizer steps or saved epochs")
-    write_json(WORK / f"train_{arm}.json", {**receipt, "steps": steps, "adapter_sha256": {
-        p.name: sha256_file(p / "adapter_model.safetensors") for p in checkpoints(arm)}})
+    write_json(work / f"train_{arm}.json", {**receipt, "steps": steps, "adapter_sha256": {
+        p.name: sha256_file(p / "adapter_model.safetensors") for p in checkpoints(arm, work)}})
 
 
-def checkpoints(arm: str) -> list:
-    return sorted((WORK / "adapters" / arm).glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
+def last_complete(paths: list):
+    needed = ("trainer_state.json", "optimizer.pt", "scheduler.pt", "rng_state.pth", "adapter_model.safetensors")
+    return next((p for p in reversed(paths) if all((p / f).is_file() for f in needed)), None)
+
+
+def checkpoints(arm: str, work=None) -> list:
+    return sorted(((work or WORK) / "adapters" / arm).glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
 
 
 def scaled_adapter(source, target, scale: float):
@@ -257,11 +266,15 @@ def adapter_for(name: str):
 
 
 def evaluate(name: str):
+    score_dev(name, adapter_for(name), WORK)
+
+
+def score_dev(name: str, adapter, work):
     from .evaluate import run_dev
     from .training import memory_decision
 
-    decision, adapter = memory_decision(), adapter_for(name)
-    output, raw = WORK / "dev" / f"{name}.csv", WORK / "dev" / f"{name}_raw"
+    decision = memory_decision()
+    output, raw = work / "dev" / f"{name}.csv", work / "dev" / f"{name}_raw"
     if raw.exists() and not output.exists():
         # Dev may be repeated. Keep an interrupted attempt aside, never mix it in.
         n = len(list(raw.parent.glob(f"{name}_interrupted*")))
@@ -277,7 +290,7 @@ def evaluate(name: str):
                         "strict": bool(row["correct"]), "candidate": candidate, "source": source,
                         "truncated": bool(row["truncated"]), "n_tokens": row["n_tokens"],
                         "text_sha256": hashlib.sha256(text.encode()).hexdigest(), "text": text})
-    write_json(WORK / "dev" / f"{name}.json", {"name": name, "rows": results})
+    write_json(work / "dev" / f"{name}.json", {"name": name, "rows": results})
 
 
 def names(config: dict) -> tuple[list[str], list[str]]:

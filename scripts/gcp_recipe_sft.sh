@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Launch and follow round 35 on one Google Cloud Spot GPU VM.
-#   PROJECT=... IMAGE_FAMILY=... bash scripts/gcp_recipe_sft.sh create|status|resume|fetch|delete
+# Launch and follow round 35 or 36 on one Google Cloud Spot GPU VM.
+#   ROUND=36 PROJECT=... IMAGE_FAMILY=... bash scripts/gcp_recipe_sft.sh \
+#     create|upload|status|resume|fetch|delete
+# Round 36 needs recipe-controls-inputs.tar.gz (scripts/pack_recipe_controls_inputs.sh)
+# here before create. Run upload after create; the VM waits up to an hour for it.
 # Cost guards: Spot price, a per-boot run limit, and a total-minutes limit kept on the
 # disk. The VM powers itself off when it finishes or fails. Its disk remains until delete.
 # The VM has no public IP. A temporary Cloud Router and NAT give it outbound access;
@@ -14,9 +17,16 @@ ROUNDS="${ROUNDS:-3}"
 MACHINE="${MACHINE:-g4-standard-48}"
 BUDGET_MINUTES="${BUDGET_MINUTES:-480}"
 IMAGE_PROJECT="${IMAGE_PROJECT:-deeplearning-platform-release}"
-vm=recipe-sft-35
-router=recipe-sft-35-router
-nat=recipe-sft-35-nat
+ROUND="${ROUND:-35}"
+case "$ROUND" in
+  35) name=recipe-sft; inputs= ;;
+  36) name=recipe-controls; inputs=recipe-controls-inputs.tar.gz ;;
+  *) echo "ROUND must be 35 or 36" >&2; exit 2 ;;
+esac
+evidence="$name-evidence.tar.gz"
+vm="$name-$ROUND"
+router="$vm-router"
+nat="$vm-nat"
 gc() { "${GCLOUD:-gcloud}" --project="$PROJECT" "$@"; }
 vm_zone() {
   local zone
@@ -39,14 +49,16 @@ create_vm() {
     --max-run-duration="${BUDGET_MINUTES}m" --no-service-account --no-scopes \
     --image-family="$IMAGE_FAMILY" --image-project="$IMAGE_PROJECT" \
     --boot-disk-size=150GB --boot-disk-type="${DISK_TYPE:-hyperdisk-balanced}" \
-    --metadata="commit=$commit,budget-minutes=$BUDGET_MINUTES,install-nvidia-driver=True" \
+    --metadata="commit=$commit,name=$name,inputs-sha256=$inputs_sha,budget-minutes=$BUDGET_MINUTES,install-nvidia-driver=True" \
     --metadata-from-file=startup-script=scripts/gcp_recipe_sft_startup.sh
 }
 
-case "${1:?create|status|resume|fetch|delete}" in
+case "${1:?create|upload|status|resume|fetch|delete}" in
   create)
     : "${IMAGE_FAMILY:?set IMAGE_FAMILY to an image with a working NVIDIA driver}"
     commit="$(git rev-parse HEAD)"
+    inputs_sha=none
+    if [[ -n "$inputs" ]]; then inputs_sha="$(sha256sum "$inputs" | cut -d' ' -f1)"; fi
     git fetch -q origin
     [[ -n "$(git branch -r --contains "$commit")" ]] || { echo "Push $commit first" >&2; exit 1; }
     [[ -z "$(gc compute instances list --filter="name=$vm" --format='value(name)')" ]] ||
@@ -67,6 +79,11 @@ case "${1:?create|status|resume|fetch|delete}" in
     done
     echo NO_CAPACITY; exit 3
     ;;
+  upload)
+    : "${inputs:?this round has no inputs}"
+    ZONE="$(vm_zone)"
+    gc compute scp --zone="$ZONE" --tunnel-through-iap "$inputs" "$vm:/var/tmp/$inputs"
+    ;;
   status)
     ZONE="$(vm_zone)"
     gc compute instances describe "$vm" --zone="$ZONE" --format='value(status,lastStartTimestamp)'
@@ -77,12 +94,12 @@ case "${1:?create|status|resume|fetch|delete}" in
   fetch)
     ZONE="$(vm_zone)"
     gc compute scp --zone="$ZONE" --tunnel-through-iap \
-      "$vm:/opt/recipe-sft/repo/recipe-sft-evidence.tar.gz" .
-    sha256sum recipe-sft-evidence.tar.gz
-    tar -tzf recipe-sft-evidence.tar.gz >/dev/null && echo "archive readable"
+      "$vm:/opt/recipe-sft/repo/$evidence" .
+    sha256sum "$evidence"
+    tar -tzf "$evidence" >/dev/null && echo "archive readable"
     ;;
   delete)
-    [[ -f recipe-sft-evidence.tar.gz ]] || [[ "${FORCE:-}" == 1 ]] ||
+    [[ -f "$evidence" ]] || [[ "${FORCE:-}" == 1 ]] ||
       { echo "Fetch the evidence first, or set FORCE=1" >&2; exit 1; }
     ZONE="$(vm_zone)"
     gc compute instances delete "$vm" --zone="$ZONE" --delete-disks=all --quiet

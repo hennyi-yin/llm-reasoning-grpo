@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Runs as root on every boot of the round 35 VM. Finished stages are skipped, so
+# Runs as root on every boot of the round 35 or 36 VM. Finished stages are skipped, so
 # starting the VM again after a Spot preemption continues the same run.
 set -uo pipefail
 meta() { curl -fsS -H 'Metadata-Flavor: Google' \
   "http://metadata.google.internal/computeMetadata/v1/instance/attributes/$1"; }
 commit="$(meta commit)"; budget="$(meta budget-minutes)"
+name="$(meta name)"; inputs_sha="$(meta inputs-sha256)"
+report="${name//-/_}"  # recipe_sft or recipe_controls
 state=/var/lib/recipe-sft; repo=/opt/recipe-sft/repo
 mkdir -p "$state" /opt/recipe-sft
 export HOME=/root PYTHONUNBUFFERED=1 DEBIAN_FRONTEND=noninteractive PATH="/root/.local/bin:$PATH"
@@ -16,7 +18,7 @@ export HOME=/root PYTHONUNBUFFERED=1 DEBIAN_FRONTEND=noninteractive PATH="/root/
     echo "$used" > "$state/minutes"
     if (( used >= budget )); then echo "RECIPE_BUDGET_REACHED $used"; sync; poweroff; fi
     if (( used % 5 == 0 )); then
-      echo "RECIPE_STATUS $used min $(tr -d '\n ' < "$repo/results/followup/work/recipe_sft/status.json" 2>/dev/null)"
+      echo "RECIPE_STATUS $used min $(tr -d '\n ' < "$repo/results/followup/work/$report/status.json" 2>/dev/null)"
     fi
   done ) &
 
@@ -41,6 +43,18 @@ setup() {
     touch "$state/SETUP"
   fi
   [[ "$(git -C "$repo" rev-parse HEAD)" == "$commit" ]]
+  if [[ "$inputs_sha" != none && ! -f "$state/INPUTS" ]]; then
+    # The upload is complete once its hash matches the one given at creation.
+    echo RECIPE_WAITING_FOR_INPUTS
+    for _ in $(seq 240); do
+      [[ "$(sha256sum "/var/tmp/$name-inputs.tar.gz" 2>/dev/null | cut -d' ' -f1)" == "$inputs_sha" ]] && break
+      sleep 15
+    done
+    echo "$inputs_sha  /var/tmp/$name-inputs.tar.gz" | sha256sum -c -
+    tar -xzf "/var/tmp/$name-inputs.tar.gz" -C "$repo"
+    touch "$state/INPUTS"
+    echo RECIPE_INPUTS_READY
+  fi
 }
 
 run() {
@@ -48,7 +62,7 @@ run() {
   cd "$repo"
   unset CUDA_HOME
   [[ -d /usr/include/python3.12 ]] && export CPATH=/usr/include/python3.12:/usr/include
-  bash scripts/recipe_sft_host.sh all
+  bash "scripts/${report}_host.sh" all
 }
 
 # Not inside `if` or `&&`: bash ignores `set -e` there, which would hide a failed step.
@@ -57,10 +71,10 @@ if (( code == 0 )); then ( run ); code=$?; fi
 if (( code == 0 )); then
   touch "$state/DONE"
   echo RECIPE_DONE
-  cat "$repo/results/recipe_sft/comparison.json"
+  cat "$repo/results/$report/"{comparison,controls,final}.json 2>/dev/null
   hold
 fi
 echo RECIPE_FAILED
-cat "$repo/results/followup/work/recipe_sft/status.json" 2>/dev/null
-tail -n 60 "$(ls -t "$repo"/results/followup/work/recipe_sft/*.console.log 2>/dev/null | head -1)" 2>/dev/null
+cat "$repo/results/followup/work/$report/status.json" 2>/dev/null
+tail -n 60 "$(ls -t "$repo"/results/followup/work/$report/*.console.log 2>/dev/null | head -1)" 2>/dev/null
 sync; poweroff

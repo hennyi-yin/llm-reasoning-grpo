@@ -150,7 +150,8 @@ advancement gate, so this run stopped before GRPO.
 
 **Next GSM8K experiment (not yet run):** a 2 × 2 test of solution source and learning
 rate asks which part of the SFT recipe causes the loss. See the
-[frozen design](docs/recipe-sft.md).
+[frozen design](docs/recipe-sft.md). Round 36 adds
+[length controls and GRPO on the model's own solutions](docs/recipe-controls.md).
 
 Evidence: [`results/format_analysis.json`](results/format_analysis.json)
 (`posthoc_descriptive_comparisons` contains the base/ablation split;
