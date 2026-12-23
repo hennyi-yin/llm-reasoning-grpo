@@ -176,26 +176,35 @@ def merge_c():
 
 
 def grpo():
+    run_grpo(GRPO, WORK / "grpo.json")
+
+
+def run_grpo(config_path: str, receipt):
+    """The original GRPO trainer, continued from its last complete checkpoint if there is one."""
     from .select_checkpoint import checkpoint_step
     from .train_grpo import train as train_grpo
     from .training import project_path
 
-    config = load_config(GRPO)
+    config = load_config(config_path)
     paths = sorted(project_path(config["output_dir"]).glob("checkpoint-*"), key=checkpoint_step)
     resume = r35.last_complete(paths)
     if paths and not resume:  # preempted while writing the first checkpoint
         shutil.rmtree(project_path(config["output_dir"]))
-    train_grpo(GRPO, str(resume) if resume else None)
-    write_json(WORK / "grpo.json", {"config": config, "resumed_from": resume and resume.name})
+    train_grpo(config_path, str(resume) if resume else None)
+    write_json(receipt, {"config": config, "resumed_from": resume and resume.name})
 
 
 def select():
+    run_selection(GRPO)
+
+
+def run_selection(config_path: str):
     from .select_checkpoint import select as select_checkpoint
-    directory = ROOT / load_config(GRPO)["selection"]["result_dir"]
+    directory = ROOT / load_config(config_path)["selection"]["result_dir"]
     for raw in directory.glob("checkpoint-*_raw"):
         if not (directory / f"{raw.name.removesuffix('_raw')}.json").exists():
             raw.rename(directory / f"interrupted-{len(list(directory.glob('interrupted-*')))}-{raw.name}")
-    select_checkpoint(GRPO, reuse=True)
+    select_checkpoint(config_path, reuse=True)
 
 
 def final_items(config: dict) -> list[dict]:
@@ -208,7 +217,6 @@ def final_items(config: dict) -> list[dict]:
 
 
 def final(name: str):
-    from .evaluate import _make_generator
     from .training import memory_decision, project_path
 
     config, decision = load_config(CFG), memory_decision()
@@ -218,7 +226,13 @@ def final(name: str):
         model, revision = str(project_path(MERGED)), None
     else:
         adapter = {"base": lambda: None, "C": best_c, "direct": direct}[name]()
-    settings, items = load_config("configs/eval.yaml"), final_items(config)
+    score_final(WORK / "final" / f"{name}.json", model, revision, adapter, final_items(config))
+
+
+def score_final(output, model: str, revision: str | None, adapter, items: list[dict]):
+    from .evaluate import _make_generator
+
+    settings = load_config("configs/eval.yaml")
     generate = _make_generator(model, revision, str(adapter) if adapter else None, settings, "gsm8k")
     rows = []
     for start in range(0, len(items), settings["batch_size"]):
@@ -230,7 +244,7 @@ def final(name: str):
                          "strict": numeric_equal(last_boxed(out["text"]), item["gold"]),
                          "clear": numeric_equal(candidate, item["gold"]),
                          "truncated": truncated, "n_tokens": len(out["token_ids"])})
-    write_json(WORK / "final" / f"{name}.json", {"rows": rows})
+    write_json(output, {"rows": rows})
 
 
 def counts(rows: list[dict]) -> dict:

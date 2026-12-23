@@ -1,0 +1,9 @@
+# Round 37: does "own-solution SFT, then GRPO" match or beat direct GRPO with new seeds?
+seeds: [43, 44]
+earlier_seed: 42          # round 36; shown beside the new seeds, never pooled with them
+learning_rate: 0.0001     # round 35 arm C
+noninferiority_margin_pp: 3.0
+bootstrap_draws: 10000
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201

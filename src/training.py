@@ -72,8 +72,9 @@ def prepare_trainer_kwargs(config: dict, revision: str | None, *, smoke: bool = 
         model_kwargs["revision"] = revision
     else:
         model_kwargs.pop("revision", None)
-    if values.get("seed") != 42 or values.get("data_seed") != 42:
-        raise ValueError("Training and data seeds must both be 42.")
+    seed = config.get("replication_seed", 42)  # set only by a declared seed replication
+    if values.get("seed") != seed or values.get("data_seed") != seed:
+        raise ValueError(f"Training and data seeds must both be {seed}.")
     if not values.get("bf16") or not values.get("gradient_checkpointing"):
         raise ValueError("The 12 GB protocol requires bf16 and gradient checkpointing.")
     if smoke:

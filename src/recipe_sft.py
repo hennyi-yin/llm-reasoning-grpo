@@ -198,7 +198,8 @@ def fit(arm: str, pairs: list[tuple[str, str]], learning_rate: float, seed: int,
     template = load_config("configs/sft.yaml")
     validate_lora(template["lora"])
     template["output_dir"] = str(work / "adapters" / arm)
-    template["trainer"]["learning_rate"] = learning_rate
+    template["trainer"].update(learning_rate=learning_rate, seed=seed, data_seed=seed)
+    template["replication_seed"] = seed
     kwargs = prepare_trainer_kwargs(template, decision["revision"])
     receipt = {"arm": arm, "questions": len(pairs), **details,
                "model": decision["model_id"], "revision": decision["revision"],
