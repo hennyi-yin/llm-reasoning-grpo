@@ -185,8 +185,12 @@ def train(arm: str):
          "target_tokens_per_epoch": sum(r[f"{spec['target']}_tokens"] for r in rows)})
 
 
-def fit(arm: str, pairs: list[tuple[str, str]], learning_rate: float, seed: int, work, details: dict):
-    """The original SFT recipe on (question, reply) pairs, resumable after an interruption."""
+def fit(arm: str, pairs: list, learning_rate: float, seed: int, work, details: dict):
+    """The original SFT recipe, resumable after an interruption.
+
+    Each item is a (question, reply) pair, or a dict of token ids and labels for arms
+    that choose which reply tokens carry loss.
+    """
     from datasets import Dataset
     from peft import LoraConfig
     from transformers import set_seed
@@ -209,7 +213,7 @@ def fit(arm: str, pairs: list[tuple[str, str]], learning_rate: float, seed: int,
         raise ValueError("Arm inputs changed since it first started")
     write_json(plan, receipt)
     set_seed(seed)
-    dataset = Dataset.from_list([
+    dataset = Dataset.from_list(pairs if isinstance(pairs[0], dict) else [
         {"prompt": build_messages(question),
          "completion": [{"role": "assistant", "content": reply}]} for question, reply in pairs])
     callback = logging_callbacks(str(work / "logs" / arm))

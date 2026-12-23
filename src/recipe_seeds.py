@@ -153,7 +153,8 @@ def report(seeds: list[int], output):
 
 
 def stages() -> list:
-    module, jobs, seeds = "src.recipe_seeds", [], load_config(CFG)["seeds"]
+    from .recipe_mask import stages as mask_stages
+    module, jobs, seeds = "src.recipe_seeds", mask_stages(), load_config(CFG)["seeds"]
 
     def add(name, args, output, gpu=True):
         jobs.append((name, module, [str(a) for a in args], output, gpu))
