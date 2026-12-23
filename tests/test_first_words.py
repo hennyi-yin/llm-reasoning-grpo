@@ -4,7 +4,7 @@ from src import first_words as f
 
 
 def rows(clear, clean=True):
-    return [{"id": str(i), "clear": c, "strict": c, "clean": clean, "n_tokens": 9, "text": ""}
+    return [{"id": str(i), "clear": c, "strict": c, "clean": clean, "n_tokens": 9, "start_tokens": 4, "text": ""}
             for i, c in enumerate(clear)]
 
 
@@ -26,7 +26,30 @@ def test_clean_starts():
 
 def test_conditions_cover_both_directions_and_controls():
     c = f.conditions()
-    assert len(c) == 11 and c["A_from_A_16"] == ("A", "A", 16) and c["base_from_A_4"] == ("base", "A", 4)
+    assert len(c) == 13 and c["A_from_A_16"] == ("A", "A", 16) and c["base_from_A_4"] == ("base", "A", 4)
+
+
+def test_cut_stops_before_calculations_and_inside_no_number():
+    decode = "".join
+    q = "Ann has 3 bags."
+    assert f.cut(["Ann", " has", " 3", " so", " ", "9"], q, decode) == ["Ann", " has", " 3", " so", " "]
+    assert f.cut(["Take", " ", "3", "0", " now"], q, decode) == ["Take", " "]
+    assert f.cut(["=", "1"], q, decode) == []
+
+
+def test_openings_come_from_another_question():
+    ids = [str(i) for i in range(50)]
+    other = f.shifted(ids)
+    assert sorted(other.values()) == sorted(ids) and all(a != b for a, b in other.items())
+
+
+def test_reading():
+    x = lambda r, low: {"recovery": r, "gain": {"ci95": [low, 1]}}
+    case = lambda own, fixed, other: f.reading({"own_question": own, "fixed": fixed, "other_question": other})
+    assert case(x(.8, .1), x(.5, .1), x(.4, .1)) == "style"
+    assert case(x(.8, .1), x(.1, -.1), x(.1, -.1)) == "plan"
+    assert case(x(.8, .1), x(.5, .1), x(.1, -.1)) == "mixed"
+    assert "does not help" in case(x(.1, -.1), x(.5, .1), x(.5, .1))
 
 
 def test_verdicts():
