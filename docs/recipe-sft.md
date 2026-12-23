@@ -63,6 +63,10 @@ The script restores the released adapter, checks its hash, resumes from the last
 finished stage or epoch, and packs the results into `recipe-sft-evidence.tar.gz`. It
 does not create or delete cloud resources.
 
+On Google Cloud, `scripts/gcp_recipe_sft.sh` creates one Spot VM that runs `all`,
+powers itself off, and stops after 480 billed minutes in total. The stopped VM's disk
+keeps the results, and still costs storage, until `fetch` and `delete`.
+
 To score remaining unclear answers by hand, read `review_queue.json` in the work
 directory, which hides the model and the reference. Write
 `results/recipe_sft/manual_answers.json` as a map from text hash to answer or `null`,

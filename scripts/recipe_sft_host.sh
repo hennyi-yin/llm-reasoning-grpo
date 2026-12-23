@@ -22,6 +22,6 @@ if [[ ! -f "$adapter/adapter_model.safetensors" ]]; then
   tar -xzf release_assets/sft-adapter.tar.gz -C "$adapter"
 fi
 python -m scripts.run_recipe_sft "$mode"
-tar -czf recipe-sft-evidence.tar.gz --exclude='optimizer.pt' \
+tar -czf recipe-sft-evidence.tar.gz --exclude='optimizer.pt' --exclude='adapters/scale-*' \
   results/recipe_sft results/followup/work/recipe_sft
 sha256sum recipe-sft-evidence.tar.gz
