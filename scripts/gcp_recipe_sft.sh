@@ -3,15 +3,45 @@
 #   PROJECT=... IMAGE_FAMILY=... bash scripts/gcp_recipe_sft.sh create|status|resume|fetch|delete
 # Cost guards: Spot price, a per-boot run limit, and a total-minutes limit kept on the
 # disk. The VM powers itself off when it finishes or fails. Its disk remains until delete.
+# The VM has no public IP. A temporary Cloud Router and NAT give it outbound access;
+# they are removed by delete, or at once if no VM could be created.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 : "${PROJECT:?set PROJECT}"
-ZONE="${ZONE:-us-central1-b}"
+region=us-central1
+ZONES="${ZONES:-us-central1-b us-central1-c us-central1-f}"
+ROUNDS="${ROUNDS:-3}"
 MACHINE="${MACHINE:-g4-standard-48}"
 BUDGET_MINUTES="${BUDGET_MINUTES:-480}"
 IMAGE_PROJECT="${IMAGE_PROJECT:-deeplearning-platform-release}"
 vm=recipe-sft-35
+router=recipe-sft-35-router
+nat=recipe-sft-35-nat
 gc() { "${GCLOUD:-gcloud}" --project="$PROJECT" "$@"; }
+vm_zone() {
+  local zone
+  zone="$(gc compute instances list --filter="name=$vm" --format='value(zone.basename())')"
+  [[ -n "$zone" ]] || { echo "$vm does not exist" >&2; return 1; }
+  echo "$zone"
+}
+has_router() { [[ -n "$(gc compute routers list --filter="name=$router" --format='value(name)')" ]]; }
+network_up() {
+  has_router || gc compute routers create "$router" --region="$region" --network=default
+  [[ -n "$(gc compute routers nats list --router="$router" --region="$region" --format='value(name)')" ]] ||
+    gc compute routers nats create "$nat" --router="$router" --region="$region" \
+      --auto-allocate-nat-external-ips --nat-custom-subnet-ip-ranges=default
+}
+# Deleting the router also deletes the NAT configured on it.
+network_down() { if has_router; then gc compute routers delete "$router" --region="$region" --quiet; fi; }
+create_vm() {
+  gc compute instances create "$vm" --zone="$1" --machine-type="$MACHINE" --no-address \
+    --provisioning-model=SPOT --instance-termination-action=STOP --maintenance-policy=TERMINATE \
+    --max-run-duration="${BUDGET_MINUTES}m" --no-service-account --no-scopes \
+    --image-family="$IMAGE_FAMILY" --image-project="$IMAGE_PROJECT" \
+    --boot-disk-size=150GB --boot-disk-type="${DISK_TYPE:-hyperdisk-balanced}" \
+    --metadata="commit=$commit,budget-minutes=$BUDGET_MINUTES,install-nvidia-driver=True" \
+    --metadata-from-file=startup-script=scripts/gcp_recipe_sft_startup.sh
+}
 
 case "${1:?create|status|resume|fetch|delete}" in
   create)
@@ -21,22 +51,32 @@ case "${1:?create|status|resume|fetch|delete}" in
     [[ -n "$(git branch -r --contains "$commit")" ]] || { echo "Push $commit first" >&2; exit 1; }
     [[ -z "$(gc compute instances list --filter="name=$vm" --format='value(name)')" ]] ||
       { echo "$vm already exists: use resume or delete" >&2; exit 1; }
-    gc compute instances create "$vm" --zone="$ZONE" --machine-type="$MACHINE" \
-      --provisioning-model=SPOT --instance-termination-action=STOP --maintenance-policy=TERMINATE \
-      --max-run-duration="${BUDGET_MINUTES}m" --no-service-account --no-scopes \
-      --image-family="$IMAGE_FAMILY" --image-project="$IMAGE_PROJECT" \
-      --boot-disk-size=150GB --boot-disk-type="${DISK_TYPE:-hyperdisk-balanced}" \
-      --metadata="commit=$commit,budget-minutes=$BUDGET_MINUTES,install-nvidia-driver=True" \
-      --metadata-from-file=startup-script=scripts/gcp_recipe_sft_startup.sh
+    trap 'network_down' EXIT  # any failure below must not leave the NAT behind
+    network_up
+    for round in $(seq "$ROUNDS"); do
+      for zone in $ZONES; do
+        if output="$(create_vm "$zone" 2>&1)"; then
+          trap - EXIT
+          echo "$output"; echo "CREATED $zone"; exit 0
+        fi
+        echo "$output" >&2
+        # Retry only a shortage. Policy, quota and argument errors need a person.
+        grep -qiE 'ZONE_RESOURCE_POOL_EXHAUSTED|does not have enough resources|stockout' <<<"$output" || exit 1
+      done
+      if (( round < ROUNDS )); then sleep 180; fi
+    done
+    echo NO_CAPACITY; exit 3
     ;;
   status)
+    ZONE="$(vm_zone)"
     gc compute instances describe "$vm" --zone="$ZONE" --format='value(status,lastStartTimestamp)'
     gc compute instances get-serial-port-output "$vm" --zone="$ZONE" 2>/dev/null |
       grep -E 'RECIPE_|Error|error:' | tail -n 15
     ;;
-  resume) gc compute instances start "$vm" --zone="$ZONE" ;;
+  resume) ZONE="$(vm_zone)"; gc compute instances start "$vm" --zone="$ZONE" ;;
   fetch)
-    gc compute scp --zone="$ZONE" ${IAP:+--tunnel-through-iap} \
+    ZONE="$(vm_zone)"
+    gc compute scp --zone="$ZONE" --tunnel-through-iap \
       "$vm:/opt/recipe-sft/repo/recipe-sft-evidence.tar.gz" .
     sha256sum recipe-sft-evidence.tar.gz
     tar -tzf recipe-sft-evidence.tar.gz >/dev/null && echo "archive readable"
@@ -44,8 +84,10 @@ case "${1:?create|status|resume|fetch|delete}" in
   delete)
     [[ -f recipe-sft-evidence.tar.gz ]] || [[ "${FORCE:-}" == 1 ]] ||
       { echo "Fetch the evidence first, or set FORCE=1" >&2; exit 1; }
+    ZONE="$(vm_zone)"
     gc compute instances delete "$vm" --zone="$ZONE" --delete-disks=all --quiet
-    gc compute instances list; gc compute disks list
+    network_down
+    gc compute instances list; gc compute disks list; gc compute routers list
     ;;
   *) echo "unknown command" >&2; exit 2 ;;
 esac

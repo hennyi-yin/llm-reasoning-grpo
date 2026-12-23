@@ -65,7 +65,9 @@ does not create or delete cloud resources.
 
 On Google Cloud, `scripts/gcp_recipe_sft.sh` creates one Spot VM that runs `all`,
 powers itself off, and stops after 480 billed minutes in total. The stopped VM's disk
-keeps the results, and still costs storage, until `fetch` and `delete`.
+keeps the results, and still costs storage, until `fetch` and `delete`. The VM has no
+public IP; a temporary Cloud Router and NAT give it internet access, and `delete`
+removes them as well.
 
 To score remaining unclear answers by hand, read `review_queue.json` in the work
 directory, which hides the model and the reference. Write
