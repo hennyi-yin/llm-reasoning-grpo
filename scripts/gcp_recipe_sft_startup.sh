@@ -38,7 +38,8 @@ setup() {
     mkdir -p /root/.local/bin
     tar -xzf /tmp/uv.tar.gz -C /root/.local/bin --strip-components=1
     # The protocol check reads the first commit of the manifest, so keep full history.
-    [[ -d "$repo/.git" ]] || git clone https://github.com/hennyi-yin/llm-reasoning-grpo.git "$repo"
+    rm -rf "$repo"  # setup is unfinished here, so this is at most a partial clone
+    git clone https://github.com/hennyi-yin/llm-reasoning-grpo.git "$repo"
     git -C "$repo" checkout --detach "$commit"
     touch "$state/SETUP"
   fi
