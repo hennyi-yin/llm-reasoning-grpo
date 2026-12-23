@@ -61,26 +61,34 @@ def evaluate_sft(seed: int, epoch: int):
 
 
 def best_epoch(seed: int) -> int:
+    return better_epoch(WORK, f"sft-{seed}")
+
+
+def better_epoch(work, name: str) -> int:
     """Most strict-correct dev answers, then the earlier epoch, as in rounds 35 and 36."""
     def correct(epoch):
-        return sum(x["strict"] for x in load_config(WORK / "dev" / f"sft-{seed}-{epoch}.json")["rows"])
+        return sum(x["strict"] for x in load_config(work / "dev" / f"{name}-{epoch}.json")["rows"])
     return max((1, 2), key=lambda epoch: (correct(epoch), -epoch))
 
 
 def merge_sft(seed: int):
+    merge_best(WORK, f"sft-{seed}", merged(seed), WORK / f"merged-{seed}.json", f"round 37 SFT, seed {seed}")
+
+
+def merge_best(work, name: str, output: str, receipt, source: str):
     from .merge import merge
     from .select_checkpoint import artifact_fingerprint, relative_path
     from .training import memory_decision, project_path
 
-    decision, epoch = memory_decision(), best_epoch(seed)
-    adapter = r35.checkpoints(f"sft-{seed}", WORK)[epoch - 1]
-    target = project_path(merged(seed))
+    decision, epoch = memory_decision(), better_epoch(work, name)
+    adapter = r35.checkpoints(name, work)[epoch - 1]
+    target = project_path(output)
     if not (target / "merge_manifest.json").is_file():
         shutil.rmtree(target, ignore_errors=True)  # only ever a partial merge of ours
-        merge(decision["model_id"], str(adapter), merged(seed), decision["revision"],
+        merge(decision["model_id"], str(adapter), output, decision["revision"],
               {"split": "dev", "checkpoint": relative_path(adapter), "epoch": epoch,
-               "artifact_sha256": artifact_fingerprint(adapter), "source": f"round 37 SFT, seed {seed}"})
-    write_json(WORK / f"merged-{seed}.json", load_config(target / "merge_manifest.json"))
+               "artifact_sha256": artifact_fingerprint(adapter), "source": source})
+    write_json(receipt, load_config(target / "merge_manifest.json"))
 
 
 def final(model: str, seed: int):

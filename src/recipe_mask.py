@@ -31,8 +31,8 @@ def dropped(surprise: list[float], arm: str, rng: random.Random) -> set[int]:
     return set(rng.sample(low, min(len(high), len(low))))
 
 
-def examples(tokenizer, rows: list[dict], scores: dict, arm: str) -> list[dict]:
-    rng, result = random.Random(SEED), []
+def examples(tokenizer, rows: list[dict], scores: dict, arm: str, seed: int = SEED) -> list[dict]:
+    rng, result = random.Random(seed), []
     for row in rows:
         ids, first = encode(tokenizer, row["question"], row["human"])
         score = scores[row["id"]]
@@ -45,6 +45,10 @@ def examples(tokenizer, rows: list[dict], scores: dict, arm: str) -> list[dict]:
 
 
 def train(arm: str):
+    fit_masked(arm, arm, SEED, WORK)
+
+
+def fit_masked(name: str, arm: str, seed: int, work):
     from transformers import AutoTokenizer
     from .training import memory_decision, pinned_local_model
 
@@ -53,9 +57,9 @@ def train(arm: str):
     decision = memory_decision()
     tokenizer = AutoTokenizer.from_pretrained(
         pinned_local_model(decision["model_id"], decision["revision"]), local_files_only=True)
-    data = examples(tokenizer, r36.round35_rows(), load_config(SCORES), arm)
+    data = examples(tokenizer, r36.round35_rows(), load_config(SCORES), arm, seed)
     trained = sum(t != -100 for x in data for t in x["labels"])
-    r35.fit(arm, data, LEARNING_RATE, SEED, WORK,
+    r35.fit(name, data, LEARNING_RATE, seed, work,
             {"threshold_nats": THRESHOLD, "scores_sha256": sha256_file(SCORES),
              "loss_tokens_per_epoch": trained})
 

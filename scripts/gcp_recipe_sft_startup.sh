@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Runs as root on every boot of the round 35, 36 or 37 VM. Finished stages are skipped, so
+# Runs as root on every boot of the VMs of rounds 35 to 38. Finished stages are skipped, so
 # starting the VM again after a Spot preemption continues the same run.
 set -uo pipefail
 meta() { curl -fsS -H 'Metadata-Flavor: Google' \
   "http://metadata.google.internal/computeMetadata/v1/instance/attributes/$1"; }
 commit="$(meta commit)"; budget="$(meta budget-minutes)"
 name="$(meta name)"; inputs_sha="$(meta inputs-sha256)"
-report="${name//-/_}"  # recipe_sft, recipe_controls or recipe_seeds
+report="${name//-/_}"  # for example recipe_sft
 state=/var/lib/recipe-sft; repo=/opt/recipe-sft/repo
 mkdir -p "$state" /opt/recipe-sft
 export HOME=/root PYTHONUNBUFFERED=1 DEBIAN_FRONTEND=noninteractive PATH="/root/.local/bin:$PATH"

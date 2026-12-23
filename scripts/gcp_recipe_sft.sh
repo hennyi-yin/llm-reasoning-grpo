@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Launch and follow round 35, 36 or 37 on one Google Cloud Spot GPU VM.
+# Launch and follow rounds 35 to 38 on one Google Cloud Spot GPU VM.
 #   ROUND=36 PROJECT=... IMAGE_FAMILY=... bash scripts/gcp_recipe_sft.sh \
 #     create|upload|status|resume|fetch|delete
-# Rounds 36 and 37 need an inputs archive (scripts/pack_recipe_{controls,seeds}_inputs.sh)
+# Rounds 36 to 38 need an inputs archive (scripts/pack_recipe_{controls,seeds,after}_inputs.sh)
 # here before create. Run upload after create; the VM waits up to an hour for it.
 # Cost guards: Spot price, a per-boot run limit, and a total-minutes limit kept on the
 # disk. The VM powers itself off when it finishes or fails. Its disk remains until delete.
@@ -26,7 +26,8 @@ case "$ROUND" in
   35) name=recipe-sft; inputs= ;;
   36) name=recipe-controls; inputs=recipe-controls-inputs.tar.gz ;;
   37) name=recipe-seeds; inputs=recipe-seeds-inputs.tar.gz ;;
-  *) echo "ROUND must be 35, 36 or 37" >&2; exit 2 ;;
+  38) name=recipe-after; inputs=recipe-after-inputs.tar.gz ;;
+  *) echo "ROUND must be 35 to 38" >&2; exit 2 ;;
 esac
 evidence="$name-evidence.tar.gz"
 vm="$name-$ROUND"

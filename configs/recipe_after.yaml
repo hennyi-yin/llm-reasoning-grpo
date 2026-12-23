@@ -1,0 +1,9 @@
+# Round 38: does leaving surprising tokens out of SFT still help after GRPO?
+seeds: [43, 44]           # the seeds of round 37, so all five routes can be compared
+arms: [A, M]              # all tokens, surprising tokens skipped; R (random others skipped) is optional
+learning_rate: 0.0001
+min_kept_fraction: 0.5    # of the SFT gap, for "the difference survives GRPO"
+bootstrap_draws: 10000
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201
