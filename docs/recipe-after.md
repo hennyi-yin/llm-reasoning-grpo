@@ -25,7 +25,7 @@ is merged, and goes through the unchanged 600-step GRPO recipe.
 |---|---|
 | A | None, the original recipe |
 | M | The surprising ones (above 2.5 nats) |
-| R (optional) | The same number per solution, random among the others |
+| R | The same number per solution, random among the others |
 
 Seeds 43 and 44, as in round 37. Its own-solution and direct GRPO results for the same
 seeds complete a five-way comparison. The seed also redraws arm R's random tokens.
@@ -44,7 +44,7 @@ answer. The strict score is reported beside it.
 | Upper end after GRPO below half the SFT gap, and not surviving | Erased |
 | Anything else | Inconclusive |
 
-If arm R is run, M minus R uses the same rules and shows whether the choice of tokens matters, not just
+M minus R uses the same rules and shows whether the choice of tokens matters, not just
 their number. Every SFT-then-GRPO run is listed before and after. Points this few that
 are not independent cannot support a correlation claim, so none is computed.
 
