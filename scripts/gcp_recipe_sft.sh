@@ -11,8 +11,12 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 : "${PROJECT:?set PROJECT}"
-region=us-central1
+# To use another region, set both, for example REGION=us-west3 ZONES=us-west3-a.
+region="${REGION:-us-central1}"
 ZONES="${ZONES:-us-central1-b us-central1-c us-central1-f}"
+for zone in $ZONES; do
+  [[ "$zone" == "$region"-? ]] || { echo "$zone is not in $region" >&2; exit 2; }
+done
 ROUNDS="${ROUNDS:-3}"
 MACHINE="${MACHINE:-g4-standard-48}"
 BUDGET_MINUTES="${BUDGET_MINUTES:-480}"
@@ -34,7 +38,9 @@ vm_zone() {
   [[ -n "$zone" ]] || { echo "$vm does not exist" >&2; return 1; }
   echo "$zone"
 }
-has_router() { [[ -n "$(gc compute routers list --filter="name=$router" --format='value(name)')" ]]; }
+has_router() {
+  [[ -n "$(gc compute routers list --filter="name=$router AND region:$region" --format='value(name)')" ]]
+}
 network_up() {
   has_router || gc compute routers create "$router" --region="$region" --network=default
   [[ -n "$(gc compute routers nats list --router="$router" --region="$region" --format='value(name)')" ]] ||
