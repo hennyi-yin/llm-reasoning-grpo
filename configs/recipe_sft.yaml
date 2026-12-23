@@ -1,0 +1,22 @@
+# Round 35: does the solution source or the learning rate cause the SFT loss?
+seed: 42
+sampling:
+  n: 8
+  temperature: 0.7
+  max_tokens: 768
+  shard: 250
+  max_num_seqs: 128
+  gpu_memory_utilization: 0.65
+data:
+  max_sequence_tokens: 1024
+  min_self_tokens: 40
+  audit_size: 50
+arms:
+  A: {target: human, learning_rate: 0.0001}
+  B: {target: human, learning_rate: 0.000005}
+  C: {target: self, learning_rate: 0.0001}
+  D: {target: self, learning_rate: 0.000005}
+adapter_scales: [0.25, 0.5, 0.75, 1.0]
+gate:
+  min_recovered_fraction: 0.5
+  max_advancing: 2

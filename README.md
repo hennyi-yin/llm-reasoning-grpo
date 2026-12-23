@@ -148,6 +148,10 @@ On a separate 350-question dev set, a matched 25-example SFT pilot scored
 reviewed self-generated solutions. The self-generated arm did not pass its
 advancement gate, so this run stopped before GRPO.
 
+**Next GSM8K experiment (not yet run):** a 2 × 2 test of solution source and learning
+rate asks which part of the SFT recipe causes the loss. See the
+[frozen design](docs/recipe-sft.md).
+
 Evidence: [`results/format_analysis.json`](results/format_analysis.json)
 (`posthoc_descriptive_comparisons` contains the base/ablation split;
 `comparisons` retains the ten prespecified comparisons),

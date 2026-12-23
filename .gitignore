@@ -24,3 +24,4 @@ logs/windows_runner.json
 logs/release_runner.json
 logs/release-runner*.log
 .env
+recipe-sft-evidence.tar.gz
