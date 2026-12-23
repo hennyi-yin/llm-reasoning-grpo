@@ -8,8 +8,9 @@ trained once. It is also still open why human solutions hurt.
 
 This part runs if predictions 1 and 2 of the [surprising-token check](token-surprise.md)
 hold. The first version of this page required all three. That was changed after the
-check, whose length-matched prediction 3 came out weaker than expected: both arms here
-train on identical text, so this test separates surprise from length directly. Both arms repeat round 35's arm A: human solutions, learning rate 1e-4,
+check. Too few human and own solutions have similar lengths to test prediction 3, and the
+stand-in comparison with brief own solutions was weaker than hoped. Both arms here
+train on identical text, so this test separates surprise from length directly. They repeat round 35's arm A: human solutions, learning rate 1e-4,
 two epochs, seed 42.
 
 | Arm | Reply tokens left out of the loss |
