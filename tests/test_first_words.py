@@ -1,3 +1,5 @@
+import pytest
+
 from src import first_words as f
 
 
@@ -30,7 +32,7 @@ def test_conditions_cover_both_directions_and_controls():
 def test_verdicts():
     good = f.report(runs(70))
     assert good["verdict"] == "supported" and not good["terse_start_is_enough"]
-    assert good["A_started_by_base"]["A_from_base_16"]["all"]["recovery"] == .75
+    assert good["A_started_by_base"]["A_from_base_16"]["all"]["recovery"] == pytest.approx(.75)
     assert f.report(runs(45))["verdict"] == "rejected"
     assert f.report(runs(55))["verdict"] == "partial or unclear"
     assert f.report(runs(70, clean=False))["verdict"] == "partial or unclear"
