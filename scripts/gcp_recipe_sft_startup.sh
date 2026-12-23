@@ -51,7 +51,10 @@ run() {
   bash scripts/recipe_sft_host.sh all
 }
 
-if ( setup ) && ( run ); then
+# Not inside `if` or `&&`: bash ignores `set -e` there, which would hide a failed step.
+( setup ); code=$?
+if (( code == 0 )); then ( run ); code=$?; fi
+if (( code == 0 )); then
   touch "$state/DONE"
   echo RECIPE_DONE
   cat "$repo/results/recipe_sft/comparison.json"
