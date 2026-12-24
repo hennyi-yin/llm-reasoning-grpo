@@ -4,8 +4,8 @@ from src import olmo_start as s
 
 
 def test_format_and_answer_reading():
-    row = {"question": "Q?", "human": "1 + 1 = 2\nSo two.\nThe final answer is \\boxed{2}.", "gold": "2"}
-    assert s.example(row) == "<question>\nQ?\n</question>\n<think>\n1 + 1 = 2\nSo two.\n</think>\n#### 2\n\n"
+    row = {"question": "Q?", "answer": "1 + 1 = <<1+1=2>>2\nSo two.\n#### 2", "gold": "2"}
+    assert s.example(row) == "<question>\nQ?\n</question>\n<think>\n1 + 1 = <<1+1=2>>2\nSo two.\n</think>\n#### 2\n\n"
     assert s.answers("a\n#### 5\nb #### 1,000 \nend") == {"last": "1,000", "first": "5"}
     assert s.answers("no marker") == {"last": None, "first": None}
 

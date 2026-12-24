@@ -12,7 +12,6 @@ import json
 import re
 from math import comb
 
-from . import recipe_controls as r36
 from . import recipe_olmo as r40
 from .common import ROOT, load_config, sha256_file, write_json
 from .extract import numeric_equal
@@ -30,8 +29,8 @@ def prompt(question: str) -> str:
 
 
 def example(row: dict) -> str:
-    """A human solution in the paper's format, without our closing sentence."""
-    steps = row["human"].rsplit("\n", 1)[0]
+    """An original GSM8K solution in the paper's format, which keeps the calculator marks."""
+    steps = row["answer"].rsplit("####", 1)[0].strip()
     return f"{prompt(row['question'])}{steps}\n</think>\n#### {row['gold']}\n\n"
 
 
@@ -66,7 +65,7 @@ def main():
     parser.add_argument("--questions", type=int, help="only the first N questions, for a trial")
     args = parser.parse_args()
     items = load_items("gsm8k", "test")[:args.questions]
-    chosen = {x["id"]: x for x in r36.round35_rows()}
+    chosen = {x["id"]: x for x in load_items("gsm8k", "train")}
     shown = "".join(example(chosen[x["id"]]) for x in load_config(r40.WORK / "prepared.json")["examples"])
     model = str(ROOT / r40.STARTS["Z"])
     tokenizer = AutoTokenizer.from_pretrained(model)
