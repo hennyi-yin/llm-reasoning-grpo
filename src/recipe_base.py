@@ -24,6 +24,19 @@ START = "checkpoints/recipe_base/start"
 TEMPLATE = "configs/grpo_self_sft.yaml"
 ARMS = ("H", "F")
 ROUTES = ("H", "direct", "F")  # the run order: the main pair first
+END = "<|endoftext|>"
+# The Instruct model's prompt, but answers end with END. The untrained weights give
+# <|im_end|> the same output row as unused tokens, and LoRA leaves that row frozen, so a
+# model trained to end with <|im_end|> can never stop.
+CHAT_TEMPLATE = (
+    "{%- if messages[0]['role'] != 'system' %}"
+    "{{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}"
+    "{%- endif %}"
+    "{%- for m in messages %}"
+    "{{- '<|im_start|>' + m['role'] + '\\n' + m['content'] }}"
+    "{{- '<|endoftext|>' if m['role'] == 'assistant' else '<|im_end|>\\n' }}"
+    "{%- endfor %}"
+    "{%- if add_generation_prompt %}{{- '<|im_start|>assistant\\n' }}{%- endif %}")
 SUMS = ((3, 4), (12, 5), (20, 9), (7, 8), (15, 15), (31, 6), (9, 2), (40, 13))
 
 
@@ -52,11 +65,11 @@ def prepare():
     shutil.rmtree(target, ignore_errors=True)
     target.mkdir(parents=True)
     shutil.copyfile(weights / "model.safetensors", target / "model.safetensors")
-    for name in ("tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt", "generation_config.json"):
+    shutil.copyfile(weights / "config.json", target / "config.json")
+    for name in ("tokenizer.json", "vocab.json", "merges.txt", "generation_config.json"):
         shutil.copyfile(chat / name, target / name)
-    config = load_config(weights / "config.json")
-    config["eos_token_id"] = load_config(chat / "config.json")["eos_token_id"]
-    write_json(target / "config.json", config)
+    write_json(target / "tokenizer_config.json", {**load_config(chat / "tokenizer_config.json"),
+                                                  "eos_token": END, "chat_template": CHAT_TEMPLATE})
     # The merge and GRPO code accept a local starting model only with a lineage record.
     write_json(target / "merge_manifest.json", {"selected_model_id": str(target), "selected_revision": None, **spec})
     write_json(WORK / "prepared.json", {**spec, "sha256": {p.name: sha256_file(p) for p in sorted(target.iterdir())}})

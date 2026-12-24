@@ -1,6 +1,7 @@
 # Round 39: does the starting model decide whether SFT before GRPO helps?
 
-**Status: predictions written before the run.**
+**Status: predictions written before the run.** One change was made after a short trial on
+a PC and before the run; see "Stop token" below.
 
 On Qwen2.5-1.5B-Instruct, SFT on human GSM8K solutions before GRPO gave 63.91% on the
 GSM8K test, against 74.37% for GRPO alone. A
@@ -18,8 +19,8 @@ family. This round changes only the starting weights and the GRPO length.
 
 ## Design
 
-The start is Qwen2.5-1.5B without instruction tuning, with the tokenizer, chat template
-and stop tokens of the Instruct model. Three routes share the GRPO recipe, shortened from
+The start is Qwen2.5-1.5B without instruction tuning, with the tokenizer and prompt of the
+Instruct model. Three routes share the GRPO recipe, shortened from
 600 to 300 steps to fit the time limit, with seed 42.
 
 | Route | Before GRPO |
@@ -31,6 +32,15 @@ and stop tokens of the Instruct model. Three routes share the GRPO recipe, short
 Every model is scored on the 1,201 GSM1k questions, GRPO models at step 300. No GRPO
 checkpoint is picked on dev. The strict (boxed) score decides, because GRPO is rewarded
 on it. The clear score, which also accepts unboxed final answers, is reported beside it.
+
+**Stop token.** The trial of the untrained model and of route F, on dev, showed that no
+model trained this way could stop. The Instruct model ends answers with `<|im_end|>`. In
+these weights that token's output row is identical to those of 266 other tokens, and LoRA
+does not train the row. All 500 answers of F ran to the 1,024-token limit. Answers
+therefore end with `<|endoftext|>`, which the weights have learned. The prompt is
+unchanged. The trial also showed the untrained model at 47 strict and 221 boxed of 500,
+and F at 237 to 245 strict. H and the outcome of GRPO had not been seen. The predictions
+are unchanged.
 
 ## Predictions
 
@@ -45,6 +55,9 @@ boxes 90%, there was no format gap and the test does not apply.
 
 ## Limits
 
+- `<|im_start|>` looks untrained too, and it opens every prompt turn. Part of the untrained
+  model's low score is therefore the unfamiliar prompt and not missing skill, and SFT may
+  help by making the prompt familiar.
 - One seed and one model. This gives a direction, not proof.
 - 300 GRPO steps, while the Instruct runs had 600, so scores are compared within this
   round and not across rounds.

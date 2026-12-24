@@ -87,3 +87,15 @@ def test_readings(tmp_path, monkeypatch, change, boxes, key, value):
 def test_partial_report(tmp_path, monkeypatch):
     s = run_report(tmp_path, monkeypatch, {"start": 100, "sft_H": 700}, {"start": False})
     assert not s["complete"] and set(s["readings"]) == {"format_gap_at_start", "P1_human_sft_helps"}
+
+
+def test_chat_template_keeps_the_prompt_and_ends_answers_with_a_learnable_token():
+    from src.prompts import build_messages
+    jinja2 = pytest.importorskip("jinja2")
+    render = jinja2.Environment().from_string(r.CHAT_TEMPLATE).render
+    messages = build_messages("How many?")
+    prompt = render(messages=messages, add_generation_prompt=True)
+    assert prompt == ("<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+                      f"<|im_end|>\n<|im_start|>user\n{messages[0]['content']}<|im_end|>\n<|im_start|>assistant\n")
+    full = render(messages=messages + [{"role": "assistant", "content": "Two."}])
+    assert full == prompt + "Two." + r.END

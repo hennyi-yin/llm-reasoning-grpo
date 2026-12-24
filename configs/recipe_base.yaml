@@ -2,8 +2,8 @@
 start:
   weights: Qwen/Qwen2.5-1.5B
   weights_revision: 8faed761d45a263340a0528343f099c05c9a4323
-  # Tokenizer, chat template and stop tokens come from the Instruct model used so far, so
-  # only the weights differ from the earlier rounds.
+  # Tokenizer and prompt come from the Instruct model used so far. Answers end with
+  # <|endoftext|> instead of <|im_end|>, which these weights cannot learn to write.
   chat: Qwen/Qwen2.5-1.5B-Instruct
   chat_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
 seed: 42
