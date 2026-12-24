@@ -182,7 +182,7 @@ def main():
                              "start_tokens": len(begin),
                              "n_tokens": len(begin) + len(done.token_ids), "text": text})
             write_json(output, rows)
-        runs[run] = load_config(output)
+        runs[run] = json.loads(output.read_text(encoding="utf-8"))
         print(run, sum(x["clear"] for x in runs[run]), flush=True)
     result = {"adapter": name, "fixed_start": FIXED, "main_length": MAIN, **report(runs)}
     write_json(REPORT / "summary.json", result)
