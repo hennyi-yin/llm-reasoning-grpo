@@ -83,7 +83,9 @@ def use_olmo(evaluating: bool):
     train_grpo.resume_safe_trainer = stopping(train_grpo.resume_safe_trainer)
     if evaluating:
         import vllm
-        vllm.SamplingParams = functools.partial(vllm.SamplingParams, stop=[STOP])
+        original = vllm.SamplingParams
+        getattr(vllm, "LLM")  # loads the modules that need the class itself, before it is wrapped
+        vllm.SamplingParams = functools.partial(original, stop=[STOP])
 
 
 def examples(rows: list[dict], count: int, seed: int) -> list[dict]:

@@ -78,6 +78,28 @@ def test_decision_reaches_the_shared_code(monkeypatch):
         assert found["model_id"].endswith(r.STARTS["Z"]) and found["revision"] is None and found["plan"] == "B"
 
 
+def test_stop_string_is_added_after_vllm_has_loaded(monkeypatch):
+    import sys
+    import types
+    from src import merge, train_grpo, training
+    for module in (training, merge, train_grpo):
+        monkeypatch.setattr(module, "memory_decision", module.memory_decision)
+    monkeypatch.setattr(train_grpo, "resume_safe_trainer", train_grpo.resume_safe_trainer)
+
+    class LazyModule(types.ModuleType):
+        def __getattr__(self, name):  # the real module needs the class when it loads LLM
+            if name != "LLM":
+                raise AttributeError(name)
+            assert isinstance(self.SamplingParams, type)
+            self.LLM = object
+            return object
+    fake = LazyModule("vllm")
+    fake.SamplingParams = type("SamplingParams", (), {"__init__": lambda self, **k: self.__dict__.update(k)})
+    monkeypatch.setitem(sys.modules, "vllm", fake)
+    r.use_olmo(evaluating=True)
+    assert "LLM" in vars(fake) and vars(fake.SamplingParams(n=8)) == {"n": 8, "stop": [r.STOP]}
+
+
 def test_stages():
     jobs = r.stages()
     names, outputs = [j[0] for j in jobs], [j[3] for j in jobs]
