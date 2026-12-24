@@ -9,10 +9,14 @@ human solutions first and 35.00% for GRPO alone.
 
 **Explanation to test.** GRPO learns by comparing eight answers to one question, so it
 needs questions where some answers are right and some are wrong.
-[Another study](https://arxiv.org/abs/2610.04928) of OLMo-2-1B found 0.08% right answers at
-the start without examples in the prompt, and almost no learning. With three examples it
-started at 18% and learned. Human-solution SFT may therefore help only by getting GRPO
-started. If the prompt already does that, SFT should bring no gain.
+[Another study](https://arxiv.org/abs/2610.04928) of OLMo-2-0425-1B found 0.08% right answers
+at the start when the prompt has no examples, and 18% with three. It trained the prompt with
+three examples and one with the bare question, which started near zero. Only the first learned
+well. Human-solution SFT may therefore help only by getting GRPO started. If the prompt
+already does that, SFT should bring no gain.
+
+*Corrected on 24 December, before the run: an earlier version said the prompt without examples
+had been trained in that study. The design and predictions are unchanged.*
 
 ## Design
 
@@ -56,8 +60,9 @@ S includes zero, H is "not shown to beat" S, which does not mean equal.
 
 - H and S differ in the prompt as well as in SFT, also when they are scored.
 - One seed and one model.
-- The prompt and reward of the conflicting study are not reported, so this shows a possible
-  cause of its result, not the cause.
+- The conflicting study shows its answer format but does not state its reward or exact prompt,
+  so this shows a possible cause of its result, not the cause. It also gives 22% for the
+  untrained model, the same as for its GRPO alone. A start that high would not lack a signal.
 - The learning rate is fixed. If Z stalls while S learns, a lower rate is not needed for a
   stall, but it could still have contributed in that study. If Z learns, the rate is the lead again.
 - The three example questions also appear among S's 6,973 training questions.

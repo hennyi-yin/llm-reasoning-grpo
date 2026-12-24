@@ -1,0 +1,3 @@
+# Round 41: round 39 (configs/recipe_base.yaml) with two new training seeds.
+seeds: [43, 44]
+earlier_seed: 42          # round 39; shown beside the new seeds, never pooled with them
