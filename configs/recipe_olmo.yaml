@@ -1,0 +1,20 @@
+# Round 40: OLMo-2-1B without instruction tuning, with a plain-text prompt.
+start:
+  weights: allenai/OLMo-2-0425-1B
+  revision: a1847dff35000b4271fa70afc5db10fd29fedbdf
+  end: "<|endoftext|>"
+seed: 42
+learning_rate: 1.0e-4     # SFT, as round 35 arm A
+shots: 3                  # human training solutions in route S's prompt
+gate:                     # before any training, 8 samples per question at temperature 1
+  questions: 200
+  max_strict_Z: 0.02      # go only below this
+  min_strict_S: 0.10      # and at or above this
+grpo_steps: 300
+predictions:
+  stalled_pp: 5.0
+  learned_pp: 10.0
+  boxed_solved: 0.95
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201
