@@ -1,0 +1,21 @@
+# Round 39: the same comparison from a starting model without instruction tuning.
+start:
+  weights: Qwen/Qwen2.5-1.5B
+  weights_revision: 8faed761d45a263340a0528343f099c05c9a4323
+  # Tokenizer, chat template and stop tokens come from the Instruct model used so far, so
+  # only the weights differ from the earlier rounds.
+  chat: Qwen/Qwen2.5-1.5B-Instruct
+  chat_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+seed: 42
+learning_rate: 1.0e-4
+format_sft:
+  repeats: 60             # 8 sums x 60 = 30 optimizer steps per epoch, 60 in total
+  boxed_target: 0.95      # stop at the first epoch that reaches this on dev
+grpo_steps: 300
+margin_pp: 3.0
+boxed_solved: 0.95
+boxed_gap: 0.90
+bootstrap_draws: 10000
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201
