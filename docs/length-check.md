@@ -4,8 +4,9 @@
 
 [Round 37](recipe-seeds.md) compares two masks on the same human solutions. M leaves out of
 the loss the words that the base model finds surprising. R leaves out as many random others.
-M scored higher, but its answers were also about twice as long. "Surprising words do the
-harm" and "short answers do the harm" both predict that. These two checks need no training.
+A mask can also change how long the trained model's answers are. If M scored higher and wrote
+more, "surprising words do the harm" and "short answers do the harm" would both fit. These two
+checks separate them and need no training.
 
 ## Check 1: the gap at equal length
 

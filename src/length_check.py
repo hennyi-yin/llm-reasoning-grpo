@@ -1,7 +1,7 @@
-"""Do the masked models score better because of what they learned, or because they write more?
+"""Would a masked model score better because of what it learned, or because it writes more?
 
-Leaving surprising words out of SFT (M) raised accuracy over a random mask (R), and also
-made answers about twice as long. Two free checks, with rules in docs/length-check.md:
+M leaves surprising words out of SFT and R leaves out random others, which can also change
+how long the answers are. Two free checks, with rules in docs/length-check.md:
   match    the M minus R gap at equal answer length, from saved answers
   prompts  ask every model for short, usual and detailed answers, and compare again
 """

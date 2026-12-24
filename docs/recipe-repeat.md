@@ -3,10 +3,9 @@
 **Status: rules written before the run.**
 
 [Round 39](recipe-base.md) trained each route once from Qwen2.5-1.5B without instruction
-tuning. One run cannot show how much of a difference comes from the seed, and in this
-project a lead from one seed has already shrunk when two more were added.
-[Henderson et al.](https://arxiv.org/abs/1709.06560) show the same for reinforcement
-learning in general. This round repeats round 39 with seeds 43 and 44.
+tuning. One run cannot show how much of a difference comes from the seed.
+[Henderson et al.](https://arxiv.org/abs/1709.06560) show that seeds alone can make identical
+reinforcement learning setups look different. This round repeats round 39 with seeds 43 and 44.
 
 The seed sets data order, LoRA initialisation, dropout and GRPO sampling. Data, prompt, end
 token, learning rates, 300 GRPO steps, GPU type, software versions and the 1,201 GSM1k
