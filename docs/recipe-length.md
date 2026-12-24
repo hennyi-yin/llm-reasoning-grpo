@@ -25,14 +25,18 @@ better epoch on dev. There is no GRPO. Every model and the untouched base model 
 1,201 GSM1k questions once.
 
 - **S minus H** changes the writer at equal length.
-- **O minus S** changes the length with one writer.
+- **O minus S** compares the usual and the short style of one writer. Length is the main
+  difference, but the usual solutions also restate the task and sometimes use another method.
+
+2,354 of the 6,744 questions have a matched short solution. H and S average 101 tokens on
+them, and O averages 287.
 
 ## Rules
 
 The clear score decides, averaged over three seeds, with a 95% interval from resampling
 questions. The harm is base minus H. If its interval includes 0, there is nothing to explain.
 
-| For the writer (S − H) and for length (O − S) | Reading |
+| For the writer (S − H) and for the short style (O − S) | Reading |
 |---|---|
 | Interval above 0, all three seeds positive, at least half the harm | Most of the harm |
 | The same, but less than half | A smaller part |
@@ -45,13 +49,19 @@ differ by at most 25%.
 **Prediction.** The writer explains most of the harm, and length a smaller part. Round 36's
 unmatched version points that way, so this is a check of that hint and not a fresh guess.
 
+**Pilot, before the run.** Fewer questions mean about a third of round 35's training steps, so
+the harm may be too small to divide. One H model with seed 42 is trained on a PC. If it scores
+at least 8 points below the base model on dev (clear score, better epoch), the recipe stays as
+it is. If not, every solution is shown three times per epoch in all arms, which brings the
+steps back to round 35's number. The pilot looks at H and the base model only, never at S or O.
+
 ## Limits
 
 - "Writer" covers everything but length: wording, order of steps, surprising words, and that
   own solutions were selected to be correct. This round does not say which of them matters.
 - Questions with a matched short solution may be easier than the rest. `data.json` lists how
   many were kept and the human length of those left out.
-- Fewer questions mean fewer training steps, so scores are compared within this round only.
+- Scores are compared within this round only.
 
 ## Run
 

@@ -4,8 +4,8 @@ SFT only, on one set of questions and three kinds of solution:
 H  the human solution
 S  the model's own short solution, within 10% of the human one's length for that question
 O  the model's own usual solution, which is longer
-S against H changes the writer at equal length. O against S changes the length with one
-writer. Rules are in docs/recipe-length.md.
+S against H changes the writer at equal length. O against S compares the usual and the short
+style of one writer. Rules are in docs/recipe-length.md.
 """
 from __future__ import annotations
 
@@ -69,8 +69,9 @@ def train(arm: str, seed: int):
     if data["config"] != config or data["train_sha256"] != sha256_file(WORK / "train.json"):
         raise ValueError("Training data or config changed since build")
     rows, kind = load_config(WORK / "train.json")["rows"], ARMS[arm]
-    r35.fit(f"{arm}-{seed}", [(x["question"], x[kind]) for x in rows], config["learning_rate"], seed, WORK,
-            {"train_sha256": data["train_sha256"], "target_tokens_per_epoch": sum(x[f"{kind}_tokens"] for x in rows)})
+    r35.fit(f"{arm}-{seed}", [(x["question"], x[kind]) for x in rows] * config["repeats"], config["learning_rate"], seed, WORK,
+            {"train_sha256": data["train_sha256"],
+             "target_tokens_per_epoch": config["repeats"] * sum(x[f"{kind}_tokens"] for x in rows)})
 
 
 def final(name: str):
