@@ -3,7 +3,7 @@
 The regularity being checked: almost every token of a solution the base model wrote
 itself is unsurprising to that model, while human solutions contain many surprising
 tokens. Surprise is the base model's negative log-probability of the token in
-context. The 2.5-nat threshold is the one used by arXiv 2501.14315, not tuned here.
+context. The 2.5-nat threshold was fixed in advance (see docs).
 Reads saved solutions only and trains nothing.
 """
 from __future__ import annotations

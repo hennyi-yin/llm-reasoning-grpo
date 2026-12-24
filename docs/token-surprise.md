@@ -10,8 +10,13 @@ it, and say where it fails.
 **Regularity.** Almost every token of a solution the base model wrote itself is
 unsurprising to that model. Human solutions contain many surprising tokens. A token is
 surprising if the base model gives it a negative log-probability above 2.5 nats
-(probability below about 8%) in its training context. The threshold comes from
-[earlier work on forgetting](https://arxiv.org/abs/2501.14315) and is not tuned here.
+(probability below about 8%) in its training context. The threshold was fixed before any
+measurement and is not tuned here.
+
+*Correction, 24 December: this page first said that the threshold comes from
+[earlier work on forgetting](https://arxiv.org/abs/2501.14315). That was a mix-up of units.
+That paper masks tokens above a perplexity of 2.5, which is 0.92 nats, and so masks many more
+tokens. The threshold used in this project has always been 2.5 nats.*
 
 **Explanation to test.** To fit a surprising token, SFT must push the model away from
 what it already does well. Unsurprising tokens change it little.
