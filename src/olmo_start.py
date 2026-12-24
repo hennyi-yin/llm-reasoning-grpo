@@ -4,6 +4,10 @@ That paper gives 21.99% for the untrained model and 22.0% for GRPO alone. If the
 near zero, GRPO alone may have lacked anything to learn from; if it is 22%, it did not.
 Rule, set before the measurement: under 2% keeps that explanation plausible, 5% or more counts
 against it, anything between is unclear. Inference only.
+
+It uses our 500 dev questions. The paper scored the GSM8K test set, which this project opens only
+for its final models. Dev comes from the training file, so if a model has seen that file, its start
+here would be too high, not too low.
 """
 from __future__ import annotations
 
@@ -64,14 +68,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--questions", type=int, help="only the first N questions, for a trial")
     args = parser.parse_args()
-    items = load_items("gsm8k", "test")[:args.questions]
+    items = load_items("gsm8k", "dev")[:args.questions]
     chosen = {x["id"]: x for x in load_items("gsm8k", "train")}
     shown = "".join(example(chosen[x["id"]]) for x in load_config(r40.WORK / "prepared.json")["examples"])
     model = str(ROOT / r40.STARTS["Z"])
     tokenizer = AutoTokenizer.from_pretrained(model)
     llm = LLM(model=model, dtype="bfloat16", seed=0, max_model_len=2048, gpu_memory_utilization=0.65)
     result = {"model": load_config(r40.CFG)["start"], "paper_grpo_only": dict(zip(map(str, KS), PAPER_GRPO_ONLY)),
-              "examples": shown, "test_questions": len(items)}
+              "examples": shown, "dev_questions": len(items)}
     for name, start in (("no_examples", ""), ("three_examples", shown)):
         rows = []
         for first in range(0, len(items), SHARD):

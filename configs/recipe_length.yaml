@@ -1,0 +1,10 @@
+# Round 42: who wrote the solutions, against how short they are. SFT only.
+seeds: [42, 43, 44]
+learning_rate: 0.0001         # round 35 arm A
+length_tolerance: 0.10        # short own solution against the human one, for each question
+min_questions: 2000
+answer_length_tolerance: 0.25 # median answers of S and H after training
+bootstrap_draws: 10000
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201
