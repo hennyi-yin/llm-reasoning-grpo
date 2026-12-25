@@ -82,6 +82,8 @@ def use_olmo(evaluating: bool):
         module.memory_decision = decision
     train_grpo.resume_safe_trainer = stopping(train_grpo.resume_safe_trainer)
     if evaluating:
+        # A forked engine would inherit the wrapped name, and it needs the class itself.
+        os.environ["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
         import vllm
         original = vllm.SamplingParams
         getattr(vllm, "LLM")  # loads the modules that need the class itself, before it is wrapped

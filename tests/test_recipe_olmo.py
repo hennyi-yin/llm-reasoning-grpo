@@ -79,6 +79,7 @@ def test_decision_reaches_the_shared_code(monkeypatch):
 
 
 def test_stop_string_is_added_after_vllm_has_loaded(monkeypatch):
+    import os
     import sys
     import types
     from src import merge, train_grpo, training
@@ -96,7 +97,9 @@ def test_stop_string_is_added_after_vllm_has_loaded(monkeypatch):
     fake = LazyModule("vllm")
     fake.SamplingParams = type("SamplingParams", (), {"__init__": lambda self, **k: self.__dict__.update(k)})
     monkeypatch.setitem(sys.modules, "vllm", fake)
+    monkeypatch.setenv("VLLM_WORKER_MULTIPROC_METHOD", "fork")
     r.use_olmo(evaluating=True)
+    assert os.environ["VLLM_WORKER_MULTIPROC_METHOD"] == "spawn"  # the engine must not inherit the wrapper
     assert "LLM" in vars(fake) and vars(fake.SamplingParams(n=8)) == {"n": 8, "stop": [r.STOP]}
 
 
