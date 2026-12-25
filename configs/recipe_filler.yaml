@@ -14,15 +14,17 @@ bootstrap_draws: 10000
 final:
   source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
   count: 1201
-# The same text opens every solution of arm P. It says nothing about any question.
+# The same text opens every solution of arm P. It has no advice and nothing about any question.
 filler: >-
-  Let me work through this problem carefully. First, I will read the question again and make sure
-  that I understand what it is asking for. Next, I will look at the information that is given and
-  think about how the different parts belong together. It is important not to rush, because small
-  mistakes at the beginning can lead to a wrong answer at the end. I will take the steps one at a
-  time and keep them in a sensible order. After each step, I will check that the result makes sense
-  before I move on to the next one. I will also pay attention to the units, and I will make sure
-  that nothing in the question has been left out. When all of the steps are finished, I will look
-  back at the question to confirm that I have answered exactly what was asked. If something does not
-  fit, I will go back and correct it before I give the final answer. With this plan in mind, I am
-  ready to start. Here is the solution to the problem, written out step by step.
+  This text belongs to the question above. The question is written in English, and this text is
+  written in English as well. Both of them are made of words, numbers and signs, and both are read
+  from left to right and from top to bottom. There are many questions of this kind. Some of them
+  are long and some of them are short. Some are about people, some are about animals, and some are
+  about things that can be bought or sold. The names in them are common names, and the places in
+  them are ordinary places. A question can have one sentence or several sentences, and most of
+  them end with a question mark. The text that comes with a question can also be long or short.
+  This first part is the same for every question. It has a number of sentences, and each sentence
+  ends with a period. Nothing in this part depends on the question above, and the same words would
+  stand here if the question were a different one. The second part is different for every
+  question. It begins on a new line, directly after this sentence, and it ends with the final
+  answer.

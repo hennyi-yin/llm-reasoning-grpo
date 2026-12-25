@@ -4,7 +4,8 @@
 steps in full. It was dropped before training: on most of its questions the model's own usual
 solution already calculates the human's results in the same order, so the new arm would mostly
 have repeated the usual solutions. The questions and samples were counted, but nothing was
-trained or scored.
+trained or scored. The first opening for arm P gave advice such as checking each step. It was
+replaced before training by one without advice.
 
 [Round 42](recipe-length.md) compares short and usual solutions. A usual solution has more
 tokens and also more written reasoning, and round 42 cannot tell these apart. Both matter
@@ -24,7 +25,7 @@ The questions come from round 42's set. A question is used if it has a middle-le
 | Arm | Solutions | Length |
 |---|---|---|
 | H | human | short |
-| P | human, after one fixed opening that says nothing about any question | about O's on average |
+| P | human, after one fixed opening without advice or anything about the question | about O's on average |
 | M | the model's own | 70% of O, within 10% of that target for each question |
 | O | the model's own usual ones | long |
 
@@ -61,6 +62,11 @@ smaller part.
   equal length.
 - The filler stands before the solution. Filler between the steps could act differently, and so
   could another text.
+- Two thirds of P's training text is the fixed opening, so the human part carries less weight in
+  the loss than in H. P could then do better only because it was trained more weakly. Round 35's
+  arm with a 20 times lower learning rate on human solutions shows what weaker training does.
+- So a flat result is the easy one to read: length alone does not help. If P does recover the
+  harm, that needs a follow-up before it is called an effect of length.
 - An opening of plain sentences may itself move the model towards its usual style. If P recovers
   the harm, this round cannot say whether the length or that style did it.
 - Questions with a middle-length solution may be easier than the rest. `data.json` lists how
