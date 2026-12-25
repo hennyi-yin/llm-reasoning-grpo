@@ -1,0 +1,28 @@
+# Round 43: is it the length of a solution that matters, or the reasoning written in it? SFT only.
+seeds: [42, 43, 44]
+arms: [H, P, M, O]
+learning_rate: 0.0001         # round 35 arm A
+data:
+  max_sequence_tokens: 1024
+  middle_length: 0.70         # M as a share of O, as in arXiv 2502.20122's cut of about 30%
+  middle_tolerance: 0.10      # of that target, for each question
+  filler_tolerance: 0.10      # mean length of P against O
+  min_questions: 900
+  min_rows_per_epoch: 1800    # with fewer questions, each is shown more than once per epoch
+answer_length_tolerance: 0.25 # median answers of P and O after training
+bootstrap_draws: 10000
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201
+# The same text opens every solution of arm P. It says nothing about any question.
+filler: >-
+  Let me work through this problem carefully. First, I will read the question again and make sure
+  that I understand what it is asking for. Next, I will look at the information that is given and
+  think about how the different parts belong together. It is important not to rush, because small
+  mistakes at the beginning can lead to a wrong answer at the end. I will take the steps one at a
+  time and keep them in a sensible order. After each step, I will check that the result makes sense
+  before I move on to the next one. I will also pay attention to the units, and I will make sure
+  that nothing in the question has been left out. When all of the steps are finished, I will look
+  back at the question to confirm that I have answered exactly what was asked. If something does not
+  fit, I will go back and correct it before I give the final answer. With this plan in mind, I am
+  ready to start. Here is the solution to the problem, written out step by step.

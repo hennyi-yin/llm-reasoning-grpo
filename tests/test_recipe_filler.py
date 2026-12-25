@@ -1,6 +1,6 @@
 import pytest
 
-from src import recipe_expand as r
+from src import recipe_filler as r
 from src.common import load_config
 
 HUMAN = "He sold 48/2 = 24 clips.\nIn total 48 + 24 = 1,072.\nThe final answer is \\boxed{1072}."
@@ -15,11 +15,6 @@ def test_steps_must_appear_in_order(text, expected):
     assert r.same_steps(HUMAN, text) is expected
 
 
-def test_request_hides_the_boxed_line():
-    text = r.request({"question": "Q?", "human": HUMAN}, "Rewrite.")
-    assert "boxed" not in text and "48 + 24" in text and text.endswith("Rewrite.")
-
-
 def words(question, answer):
     return len(answer.split()) + 5, len(answer.split())
 
@@ -30,18 +25,18 @@ def done(text):
 
 def test_select():
     config = load_config(r.CFG)
-    row = {"id": "a", "question": "Q?", "gold": "6", "human": "2 + 1 = 3 then 3 * 2 = 6", "human_tokens": 10,
+    row = {"id": "a", "question": "Q?", "gold": "6", "human": "3 * 2 = 6", "human_tokens": 5,
            "self": "long", "self_tokens": 100}
-    full = "First 2 + 1 = 3 and so 3 * 2 = 6 " + "word " * 80
-    expanded = {"a": [done("wrong order 6 3 " + "word " * 80), done("This rewritten text has 3 then 6 " + "word " * 80),
-                      {**done(full), "finish_reason": "length"}, done(full)]}
-    own = {"a": [done("word " * 100), done("word " * 60), done("word " * 66)]}
-    kept, found = r.select([row], expanded, own, words, config)
-    assert found == {"written_out": 1, "middle": 1} and kept[0]["written_out"].startswith("First 2 + 1")
-    assert kept[0]["middle_tokens"] == 71
-    assert not r.select([row], expanded, {"a": own["a"][:1]}, words, config)[0]
-    no_middle = {**config, "arms": ["H", "E", "O"]}
-    assert "middle" not in r.select([row], expanded, {"a": []}, words, no_middle)[0][0]
+    own = {"a": [done("word " * 100), done("word " * 60), done("word " * 66),
+                 {**done("word " * 65), "finish_reason": "length"}]}
+    kept = r.select([row], own, words, config)
+    assert kept[0]["middle_tokens"] == 71 and kept[0]["filled"].endswith("\n3 * 2 = 6")
+    assert not r.select([row], {"a": own["a"][:1]}, words, config)
+
+
+def test_filler_says_nothing_about_a_question():
+    text = load_config(r.CFG)["filler"]
+    assert not any(x.isdigit() for x in text) and "\n" not in text and "boxed" not in text
 
 
 def test_same_sft_and_final_settings_as_round_42():
@@ -56,16 +51,16 @@ def test_stages():
     assert names[0] == "final_base" and outputs[-1].name == "summary.json"
 
 
-SCORES = {"base": 960, "H": 820, "E": 950, "M": 955, "O": 960}
+SCORES = {"base": 960, "H": 820, "P": 950, "M": 955, "O": 960}
 
 
 @pytest.mark.parametrize("change,tokens,expected", [
-    ({}, {}, {"writing_out_removes": "most of the harm", "human_steps_cost": "a smaller part of the harm",
+    ({}, {}, {"empty_length_removes": "most of the harm", "filler_falls_short_by": "a smaller part of the harm",
               "answers_equally_long": True}),
-    ({"E": 830}, {}, {"writing_out_removes": "a smaller part of the harm", "human_steps_cost": "most of the harm"}),
-    ({"M": 850}, {"E": 50}, {"middle_length_costs": "most of the harm", "answers_equally_long": False}),
+    ({"P": 830}, {}, {"empty_length_removes": "a smaller part of the harm", "filler_falls_short_by": "most of the harm"}),
+    ({"M": 850}, {"P": 50}, {"middle_length_costs": "most of the harm", "answers_equally_long": False}),
     ({"M": 960}, {}, {"middle_length_costs": "at most a smaller part"}),
-    ({"H": 960}, {}, {"writing_out_removes": "no harm to explain"})])
+    ({"H": 960}, {}, {"empty_length_removes": "no harm to explain"})])
 def test_report(tmp_path, monkeypatch, change, tokens, expected):
     monkeypatch.setattr(r, "WORK", tmp_path / "work")
     monkeypatch.setattr(r, "REPORT", tmp_path / "report")

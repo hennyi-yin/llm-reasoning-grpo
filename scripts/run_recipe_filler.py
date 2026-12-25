@@ -2,7 +2,7 @@
 import fcntl
 
 from scripts.run_math_extension import run
-from src.recipe_expand import WORK, stages
+from src.recipe_filler import WORK, stages
 
 
 def main():
