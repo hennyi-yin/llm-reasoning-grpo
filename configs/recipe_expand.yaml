@@ -1,0 +1,23 @@
+# Round 43: do human solutions still hurt when their steps are written out in full? SFT only.
+seeds: [42, 43, 44]
+arms: [H, E, M, O]
+learning_rate: 0.0001         # round 35 arm A
+sampling:
+  instruction: "Rewrite this solution so that every step is explained in full sentences. Keep the same steps in the same order and the same calculations, and do not use another method. Do not mention that you are rewriting a solution. Finish with the final answer as \\boxed{answer}."
+  n: 8
+  temperature: 0.7
+  max_tokens: 768
+  max_num_seqs: 128
+  gpu_memory_utilization: 0.65
+data:
+  max_sequence_tokens: 1024
+  written_out_tolerance: 0.20 # E against O in tokens, for each question
+  middle_length: 0.70         # M as a share of O, as in arXiv 2502.20122's cut of about 30%
+  middle_tolerance: 0.10      # of that target, for each question
+  min_questions: 900
+  min_rows_per_epoch: 1800    # with fewer questions, each is shown more than once per epoch
+answer_length_tolerance: 0.25 # median answers of E and O after training
+bootstrap_draws: 10000
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201

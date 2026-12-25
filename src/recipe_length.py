@@ -92,18 +92,19 @@ def difference(runs: dict, left: str, right: str, seeds: list[int], score: str, 
             "by_seed_pp": {str(s): 100 * sum(d) / len(d) for s, d in pairs.items()}}
 
 
+def part(x: dict, harm: dict) -> str:
+    if x["ci_pp"][0] > 0 and min(x["by_seed_pp"].values()) > 0:
+        return "most of the harm" if x["delta_pp"] >= harm["delta_pp"] / 2 else "a smaller part of the harm"
+    return "at most a smaller part" if x["ci_pp"][1] < harm["delta_pp"] / 2 else "unclear"
+
+
 def readings(compared: dict, lengths: dict, config: dict) -> dict:
     harm, writer, length = (compared[k]["clear"] for k in ("base_minus_H", "S_minus_H", "O_minus_S"))
     ratio = lengths["S"] / lengths["H"]
     result = {"answers_equally_long": abs(ratio - 1) <= config["answer_length_tolerance"], "answer_length_ratio": ratio}
     if harm["ci_pp"][0] <= 0:
         return {**result, "writer": "no harm to explain", "length": "no harm to explain"}
-
-    def part(x):
-        if x["ci_pp"][0] > 0 and min(x["by_seed_pp"].values()) > 0:
-            return "most of the harm" if x["delta_pp"] >= harm["delta_pp"] / 2 else "a smaller part of the harm"
-        return "at most a smaller part" if x["ci_pp"][1] < harm["delta_pp"] / 2 else "unclear"
-    return {**result, "writer": part(writer), "length": part(length),
+    return {**result, "writer": part(writer, harm), "length": part(length, harm),
             "share_of_harm": {"writer": writer["delta_pp"] / harm["delta_pp"],
                               "length": length["delta_pp"] / harm["delta_pp"]}}
 
