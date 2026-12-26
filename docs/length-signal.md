@@ -48,15 +48,20 @@ python -m src.length_signal --round35 ROUND35_ROOT --round37 ROUND37_ROOT   # on
 ## Second check: the two writers of round 42
 
 The same measure on round 42's models H (human solutions) and S (the model's own very short ones),
-seeds 43 and 44. They share the questions, the length and the number of SFT steps, so only the
-writer differs. The original model's samples are reused, and still decide what counts as long.
+seeds 43 and 44. They share the questions and the length. The original model's samples are reused, and still decide what counts as long.
 
 The main number is the push of S minus the push of H, on questions that have both, with a 95%
 interval over questions. The report also has the share of questions with both right and wrong
 samples, because GRPO learns only from those.
 
-**Prediction**, written before any sample: S minus H is above 0 for both seeds. If not, a reward for
-length doesn't explain why GRPO would treat the two models differently.
+H and S are the epochs that round 42 scored: epoch 1 for H and epoch 2 for S, in both seeds. So S
+had twice the SFT steps, and S minus H mixes the writer with the amount of SFT. A second comparison
+uses E, which is H at S's epoch. Only the writer differs between S and E. This was noticed and
+added before any sample.
+
+**Prediction**, written before any sample: S minus H is above 0 for both seeds. The same is expected
+for S minus E. If only S minus H is above 0, the writer isn't shown to be the cause. If neither is, a
+reward for length doesn't explain why GRPO would treat the two models differently.
 
 ```bash
 python -m src.length_signal_writer --round42 ROUND42_ROOT --base FIRST_CHECK/base.json
