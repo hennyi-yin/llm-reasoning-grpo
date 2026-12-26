@@ -63,17 +63,19 @@ def spaced(expression: str) -> str:
 
 
 def put_in(expressions: list[str], results: list[str]) -> str | None:
-    """The last expression with every earlier result replaced by how it was calculated."""
-    done, used = [], set()
+    """The last expression with every earlier result replaced by how it was calculated.
+
+    None unless each is used exactly once, so that no calculation is lost or written twice."""
+    done, used = [], []
     for expression in expressions:
         def replace(match):
             for i, result in enumerate(results[:len(done)]):
                 if math.isclose(value(match.group()), value(result), rel_tol=1e-9):
-                    used.add(i)
+                    used.append(i)
                     return f"({done[i]})"
             return match.group()
         done.append(NUMBER.sub(replace, expression))
-    return done[-1] if len(used) == len(done) - 1 else None
+    return done[-1] if sorted(used) == list(range(len(done) - 1)) else None
 
 
 def cuts(question: str, answer: str) -> tuple[int, str, str] | None:
@@ -111,8 +113,9 @@ def cuts(question: str, answer: str) -> tuple[int, str, str] | None:
 
     opening, ending = before[1][:written.start()], before[2] + lines[-1][mark.end():]
     said = [value(x) for x in NUMBER.findall(f"{opening} {ending.replace(results[-1], '', 1)}")]
-    if set(said) & set(numbers[:-1]):
-        return None  # the sentence itself gives away an earlier result
+    left = [value(x) for x in NUMBER.findall(merged)]
+    if set(said + left) & set(numbers[:-1]) or numbers[-1] in [value(x) for x in NUMBER.findall(opening)]:
+        return None  # an earlier result is still there, or the answer comes before its calculation
 
     def last(expression):
         return f"{opening}{expression} = {ending}".strip()
@@ -152,20 +155,20 @@ def build(round35: Path):
     tokenizer = AutoTokenizer.from_pretrained(
         pinned_local_model(decision["model_id"], decision["revision"]), local_files_only=True)
     kept = select(rows, answers, lambda q, a: chat_lengths(tokenizer, q, a), config)
-    write_json(WORK / "train.json", {"rows": kept})
     n = max(1, len(kept))
     tokens = {a: sum(x[f"{k}_tokens"] for x in kept) / n for a, k in KINDS.items()}
     result = {"config": config, "round35_questions": len(rows), "kept": len(kept),
               "repeats": math.ceil(config["data"]["min_rows_per_epoch"] / n),
               "tokens_per_solution": tokens, "steps_per_solution": sum(x["steps"] for x in kept) / n,
-              "human_tokens_round_35": sum(x["human_tokens"] for x in rows) / len(rows),
-              "train_sha256": sha256_file(WORK / "train.json")}
-    write_json(REPORT / "data.json", result)
+              "human_tokens_round_35": sum(x["human_tokens"] for x in rows) / len(rows)}
     print(json.dumps(result, indent=2), flush=True)
     if len(kept) < config["data"]["min_questions"]:
         raise SystemExit("Too few questions can be cut safely")
     if abs(tokens["T"] / tokens["W"] - 1) > config["data"]["max_length_gap"]:
         raise SystemExit("The two cuts differ too much in length")
+    # Written only now, so that rejected data cannot be trained on.
+    write_json(WORK / "train.json", {"rows": kept})
+    write_json(REPORT / "data.json", result | {"train_sha256": sha256_file(WORK / "train.json")})
 
 
 def train(arm: str, seed: int):

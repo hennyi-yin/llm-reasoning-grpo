@@ -30,6 +30,8 @@ def test_currency_and_zeros():
     (QUESTION, ANSWER.replace("in May.", "in May, so 2*24 = 48 more.")),       # a calculation without a mark
     (QUESTION.replace("48", "some"), ANSWER),                       # a number that nobody explains
     (QUESTION, ANSWER.replace("Natalia sold 48+24", "With 24 in May, she sold 48+24")),
+    (QUESTION, ANSWER.replace("Natalia sold 48+24", "She sold 72 clips because 48+24")),   # the answer comes first
+    (QUESTION, ANSWER.replace("72 clips", "72").replace("#### 72", "Twice is 24+72 = <<24+72=96>>96.\n#### 96")),  # used twice
     (QUESTION, ANSWER.replace("#### 72", "#### 73")),               # another final answer
     (QUESTION, ANSWER.replace("Natalia sold 48+24", "Natalia sold 24+48")),  # the text differs from the mark
     (QUESTION, ANSWER.replace("\n#### 72", "\nWell done.\n#### 72"))])       # no calculation in the last line
@@ -47,7 +49,7 @@ def test_select_keeps_the_longest_within_each_number_of_steps():
     config = load_config(r.CFG)
     rows = [{"id": i, "question": QUESTION, "gold": "72", "human": "h", "human_tokens": i, "self": "s"} for i in range(10)]
     kept = r.select(rows, {i: ANSWER for i in range(10)}, lambda q, a: (0, len(a.split())), config)
-    assert sorted(x["id"] for x in kept) == [5, 6, 7, 8, 9]
+    assert sorted(x["id"] for x in kept) == [4, 5, 6, 7, 8, 9]
     assert kept[0]["fewer_steps"].endswith("\nThe final answer is \\boxed{72}.") and "self" not in kept[0]
 
 

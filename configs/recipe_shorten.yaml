@@ -4,8 +4,8 @@ arms: [H, W, T]
 learning_rate: 0.0001         # round 35 arm A
 data:
   steps: [2, 8]               # written calculations in the human solution
-  longest_share: 0.50         # kept within each number of steps, by length of the human solution
-  max_length_gap: 0.20        # mean length of T against W; T is shorter, as it leaves results out
+  longest_share: 0.60         # kept within each number of steps, by length of the human solution
+  max_length_gap: 0.25        # mean length of T against W; T is shorter, as it leaves results out
   min_questions: 1200
   min_rows_per_epoch: 1800    # with fewer questions, each is shown more than once per epoch
 margin_pp: 3.0
