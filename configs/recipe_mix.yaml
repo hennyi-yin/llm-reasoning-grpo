@@ -1,0 +1,11 @@
+# Round 44: can GRPO repair SFT on very short solutions, and does a small share of long ones help?
+seeds: [43, 44]           # the seeds of rounds 37, 38 and 42
+arms: [S, X]
+learning_rate: 0.0001     # round 35 arm A
+own_share: 0.10           # arm X: questions whose human solution is replaced by the model's usual one
+long_answer: 0.70         # of the untrained model's length on the same question; described, decides nothing
+margin_pp: 3.0            # against GRPO alone
+bootstrap_draws: 10000
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201

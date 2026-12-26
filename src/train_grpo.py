@@ -70,7 +70,7 @@ def train(config_path: str, resume: str | None = None, *, smoke_candidate: dict 
 
     if not torch.cuda.is_available():
         raise RuntimeError("GRPO requires a CUDA GPU; CPU smoke results cannot choose a 12 GB memory plan.")
-    set_seed(42)
+    set_seed(values["seed"])  # also fixes the LoRA initialisation
     source = training_dataset()
     dataset = source.map(to_rl, remove_columns=source.column_names, desc="Build training-only GRPO data")
     args = GRPOConfig(**values)

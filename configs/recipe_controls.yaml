@@ -1,0 +1,21 @@
+# Round 36: why do self-generated solutions work, and do they carry through GRPO?
+seed: 42
+sampling:
+  instruction: "Solve the problem in as few short lines as possible, writing only the necessary calculations, then give the final answer as \\boxed{answer}."
+  n: 8
+  temperature: 0.7
+  max_tokens: 384
+  shard: 500
+  max_num_seqs: 128
+  gpu_memory_utilization: 0.65
+data:
+  max_sequence_tokens: 1024
+  min_brief_tokens: 20
+  length_match_tolerance: 0.25
+learning_rate: 0.0001
+gate:
+  min_recovered_fraction: 0.5
+final:
+  source: "28ea5e8e8af35fb9ce4f0e417ef26c3ebd415f89:research/confirm/fresh.json"
+  count: 1201
+  noninferiority_margin_pp: 3.0
