@@ -93,6 +93,12 @@ def lengths(name: str) -> list[dict]:
     return result
 
 
+def long_answers(rows: list[dict], base: list[dict], share: float) -> dict:
+    """Answers at least `share` as long as the untrained model's answer to the same question."""
+    chosen = [x for x, b in zip(rows, base, strict=True) if x["n_tokens"] >= share * b["n_tokens"]]
+    return {"long_answers": len(chosen), "long_and_clear": sum(x["clear"] for x in chosen)}
+
+
 def average(per_seed: dict[int, list[int]], draws: int) -> dict:
     return {**r37.pooled(list(per_seed.values()), draws),
             "by_seed_pp": {str(s): 100 * sum(d) / len(d) for s, d in per_seed.items()}}
@@ -126,7 +132,8 @@ def report(names: list[str], output):
         runs[f"grpo_own-{s}"] = load_config(r37.WORK / "final" / f"staged-{s}.json")["rows"]
         for p in ("sft", "grpo"):
             runs[f"{p}_A-{s}"] = load_config(r38.WORK / "final" / f"{p}_A-{s}.json")["rows"]
-    ids = [x["id"] for x in runs[f"direct-{seeds[0]}"]]
+    runs["base"] = load_config(r42.WORK / "final" / "base.json")["rows"]
+    ids = [x["id"] for x in runs["base"]]
     if len(ids) != config["final"]["count"] or any([x["id"] for x in rows] != ids for rows in runs.values()):
         raise ValueError("Final rows are not paired")
 
@@ -153,7 +160,8 @@ def report(names: list[str], output):
         routes[arm] = entry
     result = {"dataset": "GSM1k, deduplicated against GSM8K", "finished": names,
               "complete": names == run_names(), "primary": "S after GRPO minus GRPO alone, clear score",
-              "counts": {n: {**r36.counts(rows), "median_tokens": median(x["n_tokens"] for x in rows)}
+              "counts": {n: {**r36.counts(rows), "median_tokens": median(x["n_tokens"] for x in rows),
+                             **long_answers(rows, runs["base"], config["long_answer"])}
                          for n, rows in runs.items()},
               "routes": routes, "grpo_sample_lengths": {n: lengths(n) for n in names}}
     write_json(output, result)

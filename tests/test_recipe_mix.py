@@ -54,6 +54,12 @@ def test_lengths_keep_the_later_entry_of_a_repeated_step(tmp_path, monkeypatch):
     assert r.lengths("S-43") == [{"steps": "1-100", "mean_tokens": 150}, {"steps": "101-200", "mean_tokens": 50}]
 
 
+def test_long_answers_are_judged_per_question():
+    rows = [{"n_tokens": n, "clear": c} for n, c in ((70, True), (69, True), (140, False))]
+    base = [{"n_tokens": n} for n in (100, 100, 200)]
+    assert r.long_answers(rows, base, .7) == {"long_answers": 2, "long_and_clear": 1}
+
+
 def result(delta, low, high, seeds):
     return {"delta_pp": delta, "ci_pp": [low, high], "by_seed_pp": dict(enumerate(seeds))}
 
@@ -83,9 +89,9 @@ def test_report(tmp_path, monkeypatch):
              "n_tokens": 5} for i in range(1201)]})
     for s in (43, 44):
         for folder, name, right in (
-                ("37", "direct", 850), ("37", "staged", 850), ("38", "sft_A", 650), ("38", "grpo_A", 680),
+                ("42", "base", 820), ("37", "direct", 850), ("37", "staged", 850), ("38", "sft_A", 650), ("38", "grpo_A", 680),
                 ("42", "S", 700), ("44", "grpo_S", 720), ("44", "sft_X", 660), ("44", "grpo_X", 800)):
-            save(folder, f"{name}-{s}", right)
+            save(folder, name if name == "base" else f"{name}-{s}", right)
     names = r.run_names()
     r.report(names[:1], r.report_path(names[0]))
     assert not load_config(r.report_path(names[0]))["complete"]
@@ -94,5 +100,6 @@ def test_report(tmp_path, monkeypatch):
     s, x = (summary["routes"][a]["reading"] for a in "SX")
     assert summary["complete"] and s["verdict"] == "not repaired" and not s["gains_more_than_human"]
     assert x["verdict"] == "partly repaired" and x["gains_more_than_human"]
+    assert summary["counts"]["grpo_X-43"]["long_answers"] == 1201
     extra = summary["routes"]["X"]["clear"]["gain_minus_human_gain"]
     assert extra["delta_pp"] == pytest.approx(100 * (140 - 30) / 1201)

@@ -45,11 +45,13 @@ interval from resampling questions. The strict score is reported beside it.
 and both seeds positive. X also gets the table above.
 
 The mean length of GRPO's own samples is reported per 100 steps. It shows whether GRPO
-lengthens the answers, but decides nothing.
+lengthens the answers, but decides nothing. A mean barely moves if only a tenth of the answers
+are long, so the report also counts long final answers before and after GRPO, and how many of
+them are right. Long means at least 70% of the untrained model's length on the same question.
 
-**Predictions.** S is not repaired. X gains more from GRPO than human solutions do, and its
-samples get longer, but it is at most partly repaired. We are fairly sure of the first and
-unsure of the second.
+**Predictions.** S is not repaired. X gains more from GRPO than human solutions do, and
+more of its answers are long after GRPO than before, but it is at most partly repaired. We are
+fairly sure of the first and unsure of the second.
 
 ## Limits
 
@@ -58,7 +60,9 @@ unsure of the second.
   fewer SFT steps. S against GRPO alone is the clean comparison. S against round 37's usual
   solutions is not, and is not reported.
 - X changes both the length and the writer of 10% of the solutions. If X helps, this round can't
-  say which of the two did it.
+  say which of the two did it. That needs an arm with 10% of the model's own very short solutions.
+- There is one amount of SFT and one share of long solutions, so this round can't say how much of
+  either is best. It also doesn't test why published results on SFT before RL disagree.
 - X could start better than A before GRPO. That is why the gain is compared, but a better
   start also leaves less room to gain.
 - 600 GRPO steps. Longer training could still repair S.
