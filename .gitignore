@@ -26,3 +26,4 @@ logs/release-runner*.log
 .env
 recipe-*-evidence.tar.gz
 recipe-*-inputs.tar.gz
+recipe-*-code.bundle

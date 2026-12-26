@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Runs as root on every boot of the VMs of rounds 35 to 43. Finished stages are skipped, so
+# Runs as root on every boot of the VMs of rounds 35 to 44. Finished stages are skipped, so
 # starting the VM again after a Spot preemption continues the same run.
 set -uo pipefail
 meta() { curl -fsS -H 'Metadata-Flavor: Google' \
   "http://metadata.google.internal/computeMetadata/v1/instance/attributes/$1"; }
 commit="$(meta commit)"; budget="$(meta budget-minutes)"
-name="$(meta name)"; inputs_sha="$(meta inputs-sha256)"
+name="$(meta name)"; inputs_sha="$(meta inputs-sha256)"; code_sha="$(meta code-sha256)"
 report="${name//-/_}"  # for example recipe_sft
 state=/var/lib/recipe-sft; repo=/opt/recipe-sft/repo
 mkdir -p "$state" /opt/recipe-sft
@@ -25,6 +25,16 @@ export HOME=/root PYTHONUNBUFFERED=1 DEBIAN_FRONTEND=noninteractive PATH="/root/
 hold() { echo "RECIPE_HOLD 30 minutes for download, then power off"; sync; sleep 1800; poweroff; }
 [[ -f "$state/DONE" ]] && { echo RECIPE_DONE; hold; }
 
+# An upload is complete once its hash matches the one given at creation.
+await() {
+  echo "RECIPE_WAITING_FOR $1"
+  for _ in $(seq 240); do
+    [[ "$(sha256sum "/var/tmp/$1" 2>/dev/null | cut -d' ' -f1)" == "$2" ]] && break
+    sleep 15
+  done
+  echo "$2  /var/tmp/$1" | sha256sum -c -
+}
+
 setup() {
   set -e
   for _ in $(seq 60); do nvidia-smi && break; sleep 10; done
@@ -37,21 +47,16 @@ setup() {
       https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz
     mkdir -p /root/.local/bin
     tar -xzf /tmp/uv.tar.gz -C /root/.local/bin --strip-components=1
-    # The protocol check reads the first commit of the manifest, so keep full history.
-    rm -rf "$repo"  # setup is unfinished here, so this is at most a partial clone
-    git clone https://github.com/hennyi-yin/llm-reasoning-grpo.git "$repo"
-    git -C "$repo" checkout --detach "$commit"
+    await "$name-code.bundle" "$code_sha"
+    rm -rf "$repo"  # setup is unfinished here, so this is at most a partial copy
+    git init -q "$repo"
+    git -C "$repo" fetch -q "/var/tmp/$name-code.bundle" HEAD '+refs/remotes/origin/*:refs/remotes/origin/*'
+    git -C "$repo" checkout -q --detach "$commit"
     touch "$state/SETUP"
   fi
   [[ "$(git -C "$repo" rev-parse HEAD)" == "$commit" ]]
   if [[ "$inputs_sha" != none && ! -f "$state/INPUTS" ]]; then
-    # The upload is complete once its hash matches the one given at creation.
-    echo RECIPE_WAITING_FOR_INPUTS
-    for _ in $(seq 240); do
-      [[ "$(sha256sum "/var/tmp/$name-inputs.tar.gz" 2>/dev/null | cut -d' ' -f1)" == "$inputs_sha" ]] && break
-      sleep 15
-    done
-    echo "$inputs_sha  /var/tmp/$name-inputs.tar.gz" | sha256sum -c -
+    await "$name-inputs.tar.gz" "$inputs_sha"
     tar -xzf "/var/tmp/$name-inputs.tar.gz" -C "$repo"
     touch "$state/INPUTS"
     echo RECIPE_INPUTS_READY

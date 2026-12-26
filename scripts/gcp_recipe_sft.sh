@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Launch and follow rounds 35 to 43 on one Google Cloud Spot GPU VM.
+# Launch and follow rounds 35 to 44 on one Google Cloud Spot GPU VM.
 #   ROUND=36 PROJECT=... IMAGE_FAMILY=... bash scripts/gcp_recipe_sft.sh \
 #     create|upload|status|resume|fetch|delete
-# Rounds 36 to 43 need an inputs archive (scripts/pack_recipe_{controls,seeds,after,base,olmo,repeat,length,filler}_inputs.sh)
-# here before create. Run upload after create; the VM waits up to an hour for it.
+# Rounds 36 to 44 need an inputs archive (scripts/pack_recipe_{controls,seeds,after,base,olmo,repeat,length,filler,mix}_inputs.sh)
+# here before create. Create also packs the committed code, so the VM needs no access to the
+# repository. Run upload after create; the VM waits up to an hour for each file.
 # Cost guards: Spot price, a per-boot run limit, and a total-minutes limit kept on the
 # disk. The VM powers itself off when it finishes or fails. Its disk remains until delete.
 # The VM has no public IP. A temporary Cloud Router and NAT give it outbound access;
@@ -32,9 +33,11 @@ case "$ROUND" in
   41) name=recipe-repeat; inputs=recipe-repeat-inputs.tar.gz ;;
   42) name=recipe-length; inputs=recipe-length-inputs.tar.gz ;;
   43) name=recipe-filler; inputs=recipe-filler-inputs.tar.gz ;;
-  *) echo "ROUND must be 35 to 43" >&2; exit 2 ;;
+  44) name=recipe-mix; inputs=recipe-mix-inputs.tar.gz ;;
+  *) echo "ROUND must be 35 to 44" >&2; exit 2 ;;
 esac
 evidence="$name-evidence.tar.gz"
+code="$name-code.bundle"
 vm="$name-$ROUND"
 router="$vm-router"
 nat="$vm-nat"
@@ -62,7 +65,7 @@ create_vm() {
     --max-run-duration="${BUDGET_MINUTES}m" --no-service-account --no-scopes \
     --image-family="$IMAGE_FAMILY" --image-project="$IMAGE_PROJECT" \
     --boot-disk-size=150GB --boot-disk-type="${DISK_TYPE:-hyperdisk-balanced}" \
-    --metadata="commit=$commit,name=$name,inputs-sha256=$inputs_sha,budget-minutes=$BUDGET_MINUTES,install-nvidia-driver=True" \
+    --metadata="commit=$commit,name=$name,inputs-sha256=$inputs_sha,code-sha256=$code_sha,budget-minutes=$BUDGET_MINUTES,install-nvidia-driver=True" \
     --metadata-from-file=startup-script=scripts/gcp_recipe_sft_startup.sh
 }
 
@@ -72,8 +75,12 @@ case "${1:?create|upload|status|resume|fetch|delete}" in
     commit="$(git rev-parse HEAD)"
     inputs_sha=none
     if [[ -n "$inputs" ]]; then inputs_sha="$(sha256sum "$inputs" | cut -d' ' -f1)"; fi
-    git fetch -q origin
-    [[ -n "$(git branch -r --contains "$commit")" ]] || { echo "Push $commit first" >&2; exit 1; }
+    # The protocol check reads the first commit of the manifest, and the final questions are on
+    # the research branch, so send that branch and the full history.
+    [[ "$(git rev-parse --is-shallow-repository)" == false ]] || { echo "Needs a full clone" >&2; exit 1; }
+    [[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "Commit the changes first" >&2; exit 1; }
+    git bundle create -q "$code" HEAD refs/remotes/origin/codex/research-handoff
+    code_sha="$(sha256sum "$code" | cut -d' ' -f1)"
     [[ -z "$(gc compute instances list --filter="name=$vm" --format='value(name)')" ]] ||
       { echo "$vm already exists: use resume or delete" >&2; exit 1; }
     trap 'network_down' EXIT  # any failure below must not leave the NAT behind
@@ -93,9 +100,8 @@ case "${1:?create|upload|status|resume|fetch|delete}" in
     echo NO_CAPACITY; exit 3
     ;;
   upload)
-    : "${inputs:?this round has no inputs}"
     ZONE="$(vm_zone)"
-    gc compute scp --zone="$ZONE" --tunnel-through-iap "$inputs" "$vm:/var/tmp/$inputs"
+    gc compute scp --zone="$ZONE" --tunnel-through-iap "$code" ${inputs:+"$inputs"} "$vm:/var/tmp/"
     ;;
   status)
     ZONE="$(vm_zone)"
