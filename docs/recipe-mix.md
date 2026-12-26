@@ -12,6 +12,16 @@ Related work: [SimpleRL-Zoo](https://arxiv.org/abs/2503.18892) already reports t
 short solutions before RL can hurt. It doesn't compare lengths for one writer on the same
 questions, which is what arm S adds.
 
+Added while the run was in progress, without changing the design or the rules:
+
+- The idea behind arm X is not new. A [study of mixtures of short and long
+  sequences](https://arxiv.org/abs/2510.11495) gave Llama 3.2 3B a GSM8K mix in SFT where only 5%
+  of the samples kept their reasoning. GRPO then made the rare long answers common. Its short
+  samples have no reasoning at all, and its long ones are the human solutions, which are our
+  short ones.
+- Longer is not always better. In [small models](https://arxiv.org/abs/2506.07712), SFT on a
+  limited number of long chains of thought also lowers accuracy.
+
 ## Design
 
 Both arms go through the unchanged 600-step GRPO recipe with seeds 43 and 44.
