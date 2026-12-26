@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs as root on every boot of the VMs of rounds 35 to 44. Finished stages are skipped, so
+# Runs as root on every boot of the VMs of rounds 35 to 45. Finished stages are skipped, so
 # starting the VM again after a Spot preemption continues the same run.
 set -uo pipefail
 meta() { curl -fsS -H 'Metadata-Flavor: Google' \
